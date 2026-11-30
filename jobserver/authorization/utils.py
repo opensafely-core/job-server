@@ -146,9 +146,9 @@ def roles_with_permission(permission):
     return {role for role in ALL_ROLES if permission in role.permissions}
 
 
-def strings_to_roles(role_names):
+def role_names_to_roles(role_names):
     """
-    Convert Role names to Class objects
+    Convert Role names to role Class objects.
 
     Given an iterable of strings, convert them to the appropriate Role
     classes, ensuring they are valid Role names.

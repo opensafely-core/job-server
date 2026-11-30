@@ -8,9 +8,9 @@ from .roles import (
 from .utils import (
     has_permission,
     has_role,
+    role_names_to_roles,
     roles_for,
     roles_with_permission,
-    strings_to_roles,
 )
 
 
@@ -22,7 +22,7 @@ __all__ = [
     "StaffAreaAdministrator",
     "has_permission",
     "has_role",
+    "role_names_to_roles",
     "roles_for",
     "roles_with_permission",
-    "strings_to_roles",
 ]
