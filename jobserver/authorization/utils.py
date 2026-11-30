@@ -157,7 +157,7 @@ def role_names_to_roles(role_names):
     available_roles = inspect.getmembers(roles, inspect.isclass)
     available_names = [
         class_obj.display_name
-        for class_name, class_obj in available_roles
+        for _, class_obj in available_roles
         # The module may import or define non-role objects, exclude them.
         if hasattr(class_obj, "display_name")
     ]
@@ -176,6 +176,6 @@ def role_names_to_roles(role_names):
     # Map passed role display names to their equivalent classes.
     return [
         class_obj
-        for class_name, class_obj in available_roles
+        for _, class_obj in available_roles
         if hasattr(class_obj, "display_name") and class_obj.display_name in role_names
     ]
