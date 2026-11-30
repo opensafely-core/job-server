@@ -12,7 +12,6 @@ def delete_project_kasdlkfj(apps, schema_editor):
     try:
         project = Project.objects.get(name="kasdlkfj")
     except Project.DoesNotExist:
-        print("0001: No project `kasdlkfj`, nothing to do")
         return
     # Save this as will be updated to None after project delete.
     project_id = project.id
