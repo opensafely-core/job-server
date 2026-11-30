@@ -148,19 +148,23 @@ def roles_with_permission(permission):
 
 def role_names_to_roles(role_names):
     """
-    Convert Role names to role Class objects.
+    Convert Role display names to role Class objects.
 
     Given an iterable of strings, convert them to the appropriate Role
-    classes, ensuring they are valid Role names.
+    classes, ensuring they are valid Role display names.
     """
     # use introspection to find the available Role classes, with their string
     # names
     available_roles = inspect.getmembers(roles, inspect.isclass)
 
-    # convert available role into just their string names
-    available_names = [class_name for class_name, class_obj in available_roles]
+    # convert available role into just their string display names
+    available_names = [
+        class_obj.display_name
+        for class_name, class_obj in available_roles
+        if hasattr(class_obj, "display_name")
+    ]
 
-    # ensure the given names all map to roles
+    # ensure the given display names all map to roles
     unknown_roles = set(role_names) - set(available_names)
     if unknown_roles:
         unknown_lines = "\n".join(f" - {r}" for r in unknown_roles)
@@ -171,9 +175,9 @@ def role_names_to_roles(role_names):
 
         raise Exception(msg)
 
-    # convert selected role names to classes
+    # convert selected role display names to classes
     return [
         class_obj
         for class_name, class_obj in available_roles
-        if class_name in role_names
+        if hasattr(class_obj, "display_name") and class_obj.display_name in role_names
     ]

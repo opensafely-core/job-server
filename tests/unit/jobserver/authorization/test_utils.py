@@ -92,16 +92,16 @@ def test_roles_for_success():
 
 
 def test_role_names_to_roles_success():
-    roles = role_names_to_roles(["ProjectDeveloper"])
+    roles = role_names_to_roles(["Project Developer"])
 
     assert len(roles) == 1
     assert roles[0] == ProjectDeveloper
 
 
 def test_role_names_to_roles_with_unknown_roles():
-    msg = "Unknown Roles:\n - DummyRole\nAvailable Roles are:.*"
+    msg = "Unknown Roles:\n - Dummy Role\nAvailable Roles are:.*"
     with pytest.raises(Exception, match=msg):
-        role_names_to_roles(["DummyRole"])
+        role_names_to_roles(["Dummy Role"])
 
 
 def test_roles_with_permission(role_factory):
