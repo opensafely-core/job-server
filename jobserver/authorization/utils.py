@@ -146,7 +146,7 @@ def roles_with_permission(permission):
     return {role for role in ALL_ROLES if permission in role.permissions}
 
 
-def strings_to_roles(strings):
+def strings_to_roles(role_names):
     """
     Convert Role names to Class objects
 
@@ -160,8 +160,8 @@ def strings_to_roles(strings):
     # convert available role into just their string names
     available_names = [class_name for class_name, class_obj in available_roles]
 
-    # ensure the given strings all map to roles
-    unknown_roles = set(strings) - set(available_names)
+    # ensure the given names all map to roles
+    unknown_roles = set(role_names) - set(available_names)
     if unknown_roles:
         unknown_lines = "\n".join(f" - {r}" for r in unknown_roles)
         msg = f"Unknown Roles:\n{unknown_lines}"
@@ -171,7 +171,9 @@ def strings_to_roles(strings):
 
         raise Exception(msg)
 
-    # convert selected role strings to classes
+    # convert selected role names to classes
     return [
-        class_obj for class_name, class_obj in available_roles if class_name in strings
+        class_obj
+        for class_name, class_obj in available_roles
+        if class_name in role_names
     ]
