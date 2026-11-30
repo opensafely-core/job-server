@@ -158,7 +158,7 @@ def strings_to_roles(strings):
     available_roles = inspect.getmembers(roles, inspect.isclass)
 
     # convert available role into just their string names
-    available_names = [name for name, value in available_roles]
+    available_names = [class_name for class_name, class_obj in available_roles]
 
     # ensure the given strings all map to roles
     unknown_roles = set(strings) - set(available_names)
@@ -172,4 +172,6 @@ def strings_to_roles(strings):
         raise Exception(msg)
 
     # convert selected role strings to classes
-    return [value for name, value in available_roles if name in strings]
+    return [
+        class_obj for class_name, class_obj in available_roles if class_name in strings
+    ]
