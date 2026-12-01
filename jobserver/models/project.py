@@ -76,8 +76,6 @@ for that category."""
 
 ANY_IDENTIFIER_PATTERN = r"|".join(IDENTIFIER_PATTERNS.values())
 """Regex string for any valid project identifier for some category."""
-ANY_IDENTIFIER_REGEX = re.compile(ANY_IDENTIFIER_PATTERN)
-"""Compiled regex for any valid project identifier for some category."""
 
 # Only describe identifiers for Project categories that may_be_created.
 IDENTIFIER_PATTERN_DESCRIPTION = (
