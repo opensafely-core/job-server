@@ -11,7 +11,6 @@ def delete_project_dafadfads(apps, schema_editor):
     try:
         project = Project.objects.get(name="dafadfads")
     except Project.DoesNotExist:
-        print("0004: No project `dafadfads`, nothing to do")
         return
     # Save the project ID as we'll need it to look up the AuditableEvent after we've deleted the project.
     project_id = project.id
