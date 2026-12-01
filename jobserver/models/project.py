@@ -373,7 +373,7 @@ class Project(models.Model):
         """Return the ProjectCategory for which the string matches the identifier
         format or None."""
         if not identifier:
-            return ProjectCategory.UNKNOWN
+            return None
         for category, pattern in IDENTIFIER_REGEXES.items():
             if pattern.fullmatch(identifier):
                 return category

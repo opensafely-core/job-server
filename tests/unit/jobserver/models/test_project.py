@@ -412,7 +412,7 @@ def test_order_by_project_identifier(rows, expected):
         ("LEGACY-0123", ProjectCategory.LEGACY, True),
         ("123", ProjectCategory.LEGACY_APPROVED, True),
         ("POS-2026-2001", ProjectCategory.APPROVED, True),
-        ("", ProjectCategory.UNKNOWN, True),
+        ("", None, False),
         ("bad identifier", None, False),
     ],
 )
