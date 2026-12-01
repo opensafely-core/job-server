@@ -52,6 +52,11 @@ class ProjectCategory(models.TextChoices):
             if pattern.fullmatch(identifier):
                 return category
 
+    @classmethod
+    def is_valid_identifier(cls, identifier: str) -> bool:
+        """Return True if a string matches any ProjectCategory identifier pattern."""
+        return bool(ProjectCategory.from_identifier(identifier))
+
 
 # Patterns and compiled regex for matching different possible kinds of
 # Project.number, also called identifiers.
@@ -373,8 +378,3 @@ class Project(models.Model):
             self.collaborations.select_related("org").order_by("-is_lead", "pk").first()
         )
         return collaboration.org if collaboration else None
-
-    @classmethod
-    def is_valid_identifier(cls, identifier: str) -> bool:
-        """Return True if a string matches any ProjectCategory identifier pattern."""
-        return bool(ProjectCategory.from_identifier(identifier))

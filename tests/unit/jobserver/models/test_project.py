@@ -422,7 +422,7 @@ def test_category_from_identifier_methods(identifier, expected_category, expecte
     # is_valid_identifier is a readability wrapper for category_from_identifier.
     # They are so closely linked it makes more sense to test them in one test.
     assert ProjectCategory.from_identifier(identifier) == expected_category
-    assert Project.is_valid_identifier(identifier) == expected_bool
+    assert ProjectCategory.is_valid_identifier(identifier) == expected_bool
 
 
 @pytest.mark.parametrize(
