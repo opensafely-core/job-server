@@ -33,8 +33,6 @@ class ProjectCategory(models.TextChoices):
     )
     """Approved research activity under the 2025 or later Directions and the
     NHSE-managed approval process"""
-    UNKNOWN = "unknown", "(Unknown category)"
-    """Unknown category, fallback option."""
 
     def may_be_created(self):
         """True if the project category may be created in the future, else False.
