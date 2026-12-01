@@ -20,14 +20,14 @@ from jobserver.authorization.roles import (
 
 def test_global_role_names():
     assert set(GLOBAL_ROLE_NAMES) == {
-        "StaffAreaAdministrator",
-        "TechSupport",
-        "ServiceAdministrator",
-        "OutputChecker",
-        "OutputPublisher",
-        "ProjectCollaborator",
-        "SignOffRepoWithOutputs",
-        "DeploymentAdministrator",
+        "Staff Area Administrator",
+        "Tech Support",
+        "Service Administrator",
+        "Output Checker",
+        "Output Publisher",
+        "Project Collaborator",
+        "Sign Off Repos with Outputs",
+        "Deployment Administrator",
     }
 
 

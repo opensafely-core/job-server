@@ -7,9 +7,9 @@ from jobserver.authorization import (
     ProjectDeveloper,
     has_permission,
     has_role,
+    role_names_to_roles,
     roles_for,
     roles_with_permission,
-    strings_to_roles,
 )
 from jobserver.models import ProjectMembership
 
@@ -91,17 +91,17 @@ def test_roles_for_success():
     assert output == [ProjectCollaborator, ProjectDeveloper]
 
 
-def test_strings_to_roles_success():
-    roles = strings_to_roles(["ProjectDeveloper"])
+def test_role_names_to_roles_success():
+    roles = role_names_to_roles(["Project Developer"])
 
     assert len(roles) == 1
     assert roles[0] == ProjectDeveloper
 
 
-def test_strings_to_roles_with_unknown_roles():
-    msg = "Unknown Roles:\n - DummyRole\nAvailable Roles are:.*"
+def test_role_names_to_roles_with_unknown_roles():
+    msg = "Unknown Roles:\n - Dummy Role\nAvailable Roles are:.*"
     with pytest.raises(Exception, match=msg):
-        strings_to_roles(["DummyRole"])
+        role_names_to_roles(["Dummy Role"])
 
 
 def test_roles_with_permission(role_factory):

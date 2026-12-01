@@ -146,22 +146,24 @@ def roles_with_permission(permission):
     return {role for role in ALL_ROLES if permission in role.permissions}
 
 
-def strings_to_roles(strings):
+def role_names_to_roles(role_names):
     """
-    Convert Role names to Class objects
+    Map Role display names to role Class objects.
 
-    Given an iterable of strings, convert them to the appropriate Role
-    classes, ensuring they are valid Role names.
+    Given an iterable of role display name strings, map them to the appropriate
+    Role classes, ensuring that they are valid.
     """
-    # use introspection to find the available Role classes, with their string
-    # names
+    # Get available role classes and their display names.
     available_roles = inspect.getmembers(roles, inspect.isclass)
+    available_names = [
+        class_obj.display_name
+        for _, class_obj in available_roles
+        # The module may import or define non-role objects, exclude them.
+        if hasattr(class_obj, "display_name")
+    ]
 
-    # convert available role into just their string names
-    available_names = [name for name, value in available_roles]
-
-    # ensure the given strings all map to roles
-    unknown_roles = set(strings) - set(available_names)
+    # Check the provided role_names all map to existing roles.
+    unknown_roles = set(role_names) - set(available_names)
     if unknown_roles:
         unknown_lines = "\n".join(f" - {r}" for r in unknown_roles)
         msg = f"Unknown Roles:\n{unknown_lines}"
@@ -171,5 +173,9 @@ def strings_to_roles(strings):
 
         raise Exception(msg)
 
-    # convert selected role strings to classes
-    return [value for name, value in available_roles if name in strings]
+    # Map passed role display names to their equivalent classes.
+    return [
+        class_obj
+        for _, class_obj in available_roles
+        if hasattr(class_obj, "display_name") and class_obj.display_name in role_names
+    ]

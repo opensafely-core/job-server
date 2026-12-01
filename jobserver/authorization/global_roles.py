@@ -8,7 +8,8 @@ from .utils import roles_for
 # It either does not relate to Projects or grants permissions across ALL projects.
 
 GLOBAL_ROLES = roles_for(User)
-GLOBAL_ROLE_NAMES = [role.__name__ for role in GLOBAL_ROLES]
+# Note that these are the str display names, not the class names
+GLOBAL_ROLE_NAMES = [role.display_name for role in GLOBAL_ROLES]
 
 PROJECT_ROLES = roles_for(ProjectMembership)
 ALL_ROLES = set(GLOBAL_ROLES).union(set(PROJECT_ROLES))

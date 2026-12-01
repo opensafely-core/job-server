@@ -15,7 +15,7 @@ from jobserver.authorization.decorators import require_permission
 from jobserver.authorization.forms import RolesForm
 from jobserver.authorization.global_roles import GLOBAL_ROLE_NAMES
 from jobserver.authorization.permissions import Permission
-from jobserver.authorization.utils import roles_for, strings_to_roles
+from jobserver.authorization.utils import role_names_to_roles, roles_for
 from jobserver.models import (
     AuditableEvent,
     Backend,
@@ -270,7 +270,7 @@ class UserList(ListView):
             qs = qs.filter(orgs__slug=org)
 
         if role := self.request.GET.get("role"):
-            roles = strings_to_roles([role])
+            roles = role_names_to_roles([role])
             qs = qs.filter(roles__contains=roles)
 
         if any_roles := self.request.GET.get("any_roles"):
