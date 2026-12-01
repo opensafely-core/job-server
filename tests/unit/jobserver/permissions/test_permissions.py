@@ -4,7 +4,7 @@ import pkgutil
 import pytest
 
 from jobserver import permissions
-from jobserver.models import Project
+from jobserver.models import ProjectCategory
 from tests.factories import ProjectFactory
 
 
@@ -39,7 +39,7 @@ def test_project_permission_vars(project_identifiers, variable_name):
     Existence of the project in production is not tested. In the datasets test,
     only the keys are examined, not the permission values."""
     for project_identifier in project_identifiers:
-        assert Project.is_valid_identifier(project_identifier), (
+        assert ProjectCategory.is_valid_identifier(project_identifier), (
             f"Invalid project identifier {project_identifier} used "
             f"in {variable_name} variable"
         )
