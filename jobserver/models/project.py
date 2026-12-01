@@ -202,9 +202,7 @@ class Project(models.Model):
             + IDENTIFIER_PATTERN_DESCRIPTION
         ),
     )
-    category = models.TextField(
-        choices=ProjectCategory, default=ProjectCategory.UNKNOWN, max_length=20
-    )
+    category = models.TextField(choices=ProjectCategory, max_length=20)
 
     copilot_support_ends_at = models.DateTimeField(null=True, blank=True)
 
