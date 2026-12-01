@@ -356,7 +356,7 @@ class Project(models.Model):
 
     @property
     def full_identifier(self):
-        """Return a string representing project identifier for public display.
+        """Return a string representing project identifier for non-public display.
 
         For now, only approved categories' identifiers are displayed. See
         Slack and https://github.com/opensafely-core/job-server/issues/6037.
@@ -373,6 +373,11 @@ class Project(models.Model):
         if self.full_identifier:
             return f"{self.full_identifier} - {self.name}"
         return self.name
+
+    @property
+    def public_identifier(self):
+        """Return a string representing project identifier for public display."""
+        return self.full_identifier
 
     @property
     def public_title(self):

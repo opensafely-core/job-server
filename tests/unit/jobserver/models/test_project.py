@@ -453,4 +453,6 @@ def test_project_populates_category(number, expected_category):
 def test_full_identifier(identifier, expected_str):
     """Test that the Project.full_identifier property returns expected
     values."""
-    assert ProjectFactory(number=identifier).full_identifier == expected_str
+    project = ProjectFactory(number=identifier)
+    assert project.full_identifier == expected_str
+    assert project.public_identifier == expected_str
