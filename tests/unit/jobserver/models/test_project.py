@@ -323,9 +323,11 @@ def test_project_str():
 def test_project_title():
     project = ProjectFactory(number="LEGACY-0123")
     assert project.title == project.name
+    assert project.public_title == project.name
 
     project = ProjectFactory(name="test", number="123")
     assert project.title == "123 - test"
+    assert project.public_title == "123 - test"
 
 
 def test_project_org():

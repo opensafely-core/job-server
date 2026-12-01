@@ -374,6 +374,11 @@ class Project(models.Model):
             return f"{self.full_identifier} - {self.name}"
         return self.name
 
+    @property
+    def public_title(self):
+        """Return string for public display with project number and name."""
+        return self.title
+
     @functional.cached_property
     def org(self):
         collaboration = (
