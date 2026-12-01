@@ -377,7 +377,6 @@ class Project(models.Model):
         for category, pattern in IDENTIFIER_REGEXES.items():
             if pattern.fullmatch(identifier):
                 return category
-        return None
 
     @classmethod
     def is_valid_identifier(cls, identifier: str) -> bool:
