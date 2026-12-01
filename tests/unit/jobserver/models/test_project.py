@@ -417,11 +417,11 @@ def test_order_by_project_identifier(rows, expected):
     ],
 )
 def test_category_from_identifier_methods(identifier, expected_category, expected_bool):
-    """Test that Project classmethods category_from_identifier and
+    """Test that Project category_from_identifier and
     is_valid_identifier return expected values."""
     # is_valid_identifier is a readability wrapper for category_from_identifier.
     # They are so closely linked it makes more sense to test them in one test.
-    assert Project.category_from_identifier(identifier) == expected_category
+    assert ProjectCategory.from_identifier(identifier) == expected_category
     assert Project.is_valid_identifier(identifier) == expected_bool
 
 
