@@ -42,6 +42,11 @@ class ProjectCategory(models.TextChoices):
         and approval process that they were created under no longer exists."""
         return self in {self.INTERNAL, self.APPROVED}
 
+    def display_identifier_publically(self):
+        """True if the identifier of projects in this category should be
+        displayed publically, else False."""
+        return self in {self.INTERNAL, self.APPROVED, self.LEGACY_APPROVED}
+
     @classmethod
     def from_identifier(cls, identifier: str):
         """Return the ProjectCategory for which the string matches the identifier
@@ -367,12 +372,7 @@ class Project(models.Model):
         """Return a string representing project identifier for public display,
         or the emtpy string for projects that do not display their project
         identifier publically."""
-        allowed_categories = {
-            ProjectCategory.LEGACY_APPROVED,
-            ProjectCategory.APPROVED,
-            ProjectCategory.INTERNAL,
-        }
-        if ProjectCategory.from_identifier(self.number) in allowed_categories:
+        if ProjectCategory.from_identifier(self.number).display_identifier_publically():
             return f"{self.number}"
         return ""
 
