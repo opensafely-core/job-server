@@ -369,7 +369,11 @@ class Project(models.Model):
         """Return a string representing project identifier for public display,
         or the emtpy string for projects that do not display their project
         identifier publically."""
-        allowed_categories = {ProjectCategory.LEGACY_APPROVED, ProjectCategory.APPROVED}
+        allowed_categories = {
+            ProjectCategory.LEGACY_APPROVED,
+            ProjectCategory.APPROVED,
+            ProjectCategory.INTERNAL,
+        }
         if ProjectCategory.from_identifier(self.number) in allowed_categories:
             return f"{self.number}"
         return ""
