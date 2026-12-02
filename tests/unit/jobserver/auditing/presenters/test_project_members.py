@@ -22,7 +22,7 @@ def test_added_with_known_objects():
 
     assert output.context["created_at"] == event.created_at
 
-    assert output.context["project"].display_value == project.name
+    assert output.context["project"].display_value == project.full_title
     assert output.context["project"].link == project.get_staff_url()
 
     assert output.context["user"].display_value == user.display_name
@@ -70,7 +70,7 @@ def test_updated_roles_with_known_objects():
 
     assert output.context["created_at"] == event.created_at
 
-    assert output.context["project"].display_value == project.name
+    assert output.context["project"].display_value == project.full_title
     assert output.context["project"].link == project.get_staff_url()
 
     assert output.context["user"].display_value == user.display_name
@@ -132,7 +132,7 @@ def test_removed_with_known_objects():
 
     assert output.context["created_at"] == event.created_at
 
-    assert output.context["project"].display_value == project.name
+    assert output.context["project"].display_value == project.full_title
     assert output.context["project"].link == project.get_staff_url()
 
     assert output.context["user"].display_value == user.display_name

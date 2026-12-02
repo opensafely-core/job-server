@@ -334,7 +334,7 @@ class ProjectMembershipRemove(View):
 
         messages.success(
             request,
-            f"Removed {membership.user.username} from {membership.project.title}",
+            f"Removed {membership.user.username} from {membership.project.full_title}",
         )
 
         return redirect(

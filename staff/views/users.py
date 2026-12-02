@@ -126,7 +126,7 @@ class UserDetailWithEmail(UpdateView):
         ]
         projects = [
             {
-                "name": project.title,
+                "name": project.full_title,
                 "roles": sorted(
                     role.display_name for role in project.user_memberships[0].roles
                 ),

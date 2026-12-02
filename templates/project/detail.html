@@ -49,9 +49,9 @@
           </span>
         {% endif %}
 
-        {% if project.full_identifier %}
+        {% if project.public_identifier %}
           {% #pill sr_only="Project identifier:" class="mt-2 test-marker-project-identifier" variant="info" %}
-            {{ project.full_identifier }}
+            {{ project.public_identifier }}
           {% /pill %}
         {% endif %}
       </div>

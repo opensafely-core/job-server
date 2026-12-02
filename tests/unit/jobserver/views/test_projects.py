@@ -38,7 +38,7 @@ def test_projectdetail_success(rf, user, mocker):
     job_request = JobRequestFactory(workspace=workspace)
     JobFactory(job_request=job_request, started_at=timezone.now())
 
-    mocker.patch("jobserver.views.projects.Project.full_identifier", new="123")
+    mocker.patch("jobserver.views.projects.Project.public_identifier", new="123")
 
     request = rf.get("/")
 
@@ -65,18 +65,18 @@ def test_projectdetail_success(rf, user, mocker):
     # check the staff-only edit link doesn't show for normal users
     assert "Edit" not in response.context_data
 
-    # Check that the project identifier appears as bool(full_identifier) is
+    # Check that the project identifier appears as bool(public_identifier) is
     # True.
     assert "test-marker-project-identifier" in response.rendered_content
 
 
 def test_projectdetail_no_identifier(rf, user, mocker):
-    """Test that when Project.full_identifier is an empty string, the project
+    """Test that when Project.public_identifier is an empty string, the project
     identifier HTML tags are not shown on the Project Detail page."""
     org = OrgFactory(logo_file=None)
     project = ProjectFactory(org=org)
 
-    mocker.patch("jobserver.views.projects.Project.full_identifier", new="")
+    mocker.patch("jobserver.views.projects.Project.public_identifier", new="")
 
     request = rf.get("/")
     request.user = user
@@ -86,7 +86,7 @@ def test_projectdetail_no_identifier(rf, user, mocker):
 
     assert response.status_code == 200
     # This class exists on the tag just for testing.
-    # It should not appear as bool(full_identifier) is False.
+    # It should not appear as bool(public_identifier) is False.
     assert not "test-marker-project-identifier" in response.rendered_content
 
 

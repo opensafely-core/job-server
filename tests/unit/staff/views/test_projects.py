@@ -693,7 +693,7 @@ def test_projectmembershipremove_success(
     # check we have a message for the user
     messages = list(messages)
     assert len(messages) == 1
-    assert str(messages[0]) == f"Removed {user.username} from {project.title}"
+    assert str(messages[0]) == f"Removed {user.username} from {project.full_title}"
 
 
 def test_projectmembershipremove_unauthorized(rf, project_membership):

@@ -35,7 +35,7 @@ def test_notify_copilots_project_added(copilot_assigned, slack_messages):
 
     # ...and message contains expected values.
     # Testing for the full message content would be too brittle to changes.
-    assert project.title in message
+    assert project.full_title in message
     assert creator.fullname in message
     assert "was created" in message
     # Case-specific assertion, depending whether we have a copilot.

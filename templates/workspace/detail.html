@@ -17,7 +17,7 @@
       <li class="min-w-fit"><a href="{% url 'home' %}">Home</a></li>
       <li>
         <a href="{{ workspace.project.get_absolute_url }}">
-          Project: {{ workspace.project.title }}
+          Project: {{ workspace.project.public_title }}
         </a>
       </li>
     </ol>
@@ -73,7 +73,7 @@
 
     <div class="prose prose-oxford">
       <p>
-        This represents a working directory for <a class="link" href="{{ workspace.project.get_absolute_url }}">Project: {{ workspace.project.title }}</a> on all of the secure environments supported by OpenSAFELY.
+        This represents a working directory for <a class="link" href="{{ workspace.project.get_absolute_url }}">Project: {{ workspace.project.public_title }}</a> on all of the secure environments supported by OpenSAFELY.
       </p>
       <p>
         On each secure environment, the directory includes <a class="link" href="{{ workspace.repo.url }}/tree/{{ workspace.branch }}">code from the repository</a>, and the results of running it against real data (&ldquo;jobs&rdquo;). Researchers can request jobs are run from this page.
@@ -201,7 +201,7 @@
 
           {% #description_item title="Project" stacked=True %}
             <a class="link" href="{{ workspace.project.get_absolute_url }}">
-              {{ workspace.project.title }}
+              {{ workspace.project.public_title }}
             </a>
           {% /description_item %}
 
