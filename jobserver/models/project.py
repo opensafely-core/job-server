@@ -360,6 +360,12 @@ class Project(models.Model):
         return super().save(*args, **kwargs)
 
     @property
+    def category_obj(self):
+        """Return ProjectCategory instance corresponding to this project's
+        category field."""
+        return ProjectCategory(self.category)
+
+    @property
     def full_identifier(self):
         """Return a string representing project identifier for non-public display."""
         return f"{self.number}"
@@ -374,7 +380,7 @@ class Project(models.Model):
         """Return a string representing project identifier for public display,
         or the emtpy string for projects that do not display their project
         identifier publically."""
-        if ProjectCategory.from_identifier(self.number).display_identifier_publically():
+        if self.category_obj.display_identifier_publically():
             return f"{self.number}"
         return ""
 
