@@ -298,7 +298,7 @@ class Project(models.Model):
         ]
 
     def __str__(self):
-        return self.title
+        return self.full_title
 
     def get_absolute_url(self):
         return reverse(
@@ -367,7 +367,7 @@ class Project(models.Model):
         return ""
 
     @property
-    def title(self):
+    def full_title(self):
         if self.full_identifier:
             return f"{self.full_identifier} - {self.name}"
         return self.name
@@ -380,7 +380,7 @@ class Project(models.Model):
     @property
     def public_title(self):
         """Return string for public display with project number and name."""
-        return self.title
+        return self.full_title
 
     @functional.cached_property
     def org(self):

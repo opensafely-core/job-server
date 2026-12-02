@@ -3,7 +3,7 @@
 {% load django_vite %}
 {% load roles %}
 
-{% block metatitle %}Invite members: {{ project.title }} | OpenSAFELY Jobs{% endblock metatitle %}
+{% block metatitle %}Invite members: {{ project.full_title }} | OpenSAFELY Jobs{% endblock metatitle %}
 
 {% block breadcrumbs %}
   {% #breadcrumbs %}
@@ -11,14 +11,14 @@
     {% url "staff:project-list" as staff_project_list_url %}
     {% breadcrumb title="Staff area" url=staff_url %}
     {% breadcrumb title="Projects" url=staff_project_list_url %}
-    {% breadcrumb title=project.title url=project.get_staff_url %}
+    {% breadcrumb title=project.full_title url=project.get_staff_url %}
     {% breadcrumb title="Add members" active=True %}
   {% /breadcrumbs %}
 {% endblock breadcrumbs %}
 
 {% block hero %}
   {% #staff_hero title="Add members" %}
-    Add members to the {{ project.title }} project.
+    Add members to the {{ project.full_title }} project.
   {% /staff_hero %}
 {% endblock hero %}
 

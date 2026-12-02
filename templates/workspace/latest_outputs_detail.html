@@ -6,7 +6,7 @@
   {% #breadcrumbs %}
     {% url "home" as home_url %}
     {% breadcrumb title="Home" url=home_url %}
-    {% breadcrumb location="Project" title=workspace.project.title url=workspace.project.get_absolute_url %}
+    {% breadcrumb location="Project" title=workspace.project.full_title url=workspace.project.get_absolute_url %}
     {% breadcrumb location="Workspace" title=workspace.name url=workspace.get_absolute_url %}
     {% breadcrumb title="Releases" url=workspace.get_releases_url %}
     {% breadcrumb title="Latest" active=True %}
