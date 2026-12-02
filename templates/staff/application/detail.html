@@ -72,7 +72,7 @@
       {% if application.project %}
         <div class="flex flex-row flex-wrap gap-1">
           <dt class="font-semibold">Project:</dt>
-          <dd>{% link href=application.project.get_staff_url text=application.project.title %}</dd>
+          <dd>{% link href=application.project.get_staff_url text=application.project.full_title %}</dd>
         </div>
       {% endif %}
     </dl>

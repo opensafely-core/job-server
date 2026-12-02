@@ -2,7 +2,7 @@
 
 {% load roles %}
 
-{% block metatitle %}Edit project roles: {{ membership.user.fullname }} | {{ membership.project.title }} | OpenSAFELY Jobs{% endblock metatitle %}
+{% block metatitle %}Edit project roles: {{ membership.user.fullname }} | {{ membership.project.full_title }} | OpenSAFELY Jobs{% endblock metatitle %}
 
 {% block breadcrumbs %}
   {% #breadcrumbs %}
@@ -10,7 +10,7 @@
     {% url "staff:project-list" as staff_project_list_url %}
     {% breadcrumb title="Staff area" url=staff_url %}
     {% breadcrumb title="Projects" url=staff_project_list_url %}
-    {% breadcrumb title=membership.project.title url=membership.project.get_staff_url %}
+    {% breadcrumb title=membership.project.full_title url=membership.project.get_staff_url %}
     {% breadcrumb title="Edit project roles: "|add:membership.user.fullname active=True %}
   {% /breadcrumbs %}
 {% endblock breadcrumbs %}
@@ -38,7 +38,7 @@
     <form method="POST">
       {% csrf_token %}
 
-      {% #card title="Assign project roles" subtitle="Assign roles for "|add:membership.user.fullname|add:" on project "|add:membership.project.title container=True %}
+      {% #card title="Assign project roles" subtitle="Assign roles for "|add:membership.user.fullname|add:" on project "|add:membership.project.full_title container=True %}
         {% if form.non_field_errors %}
           {% for error in form.non_field_errors %}
             {% #alert variant="danger" class="mb-6" %}
@@ -93,7 +93,7 @@
 
         {% #form_fieldset %}
           {% fragment as legend_text %}
-            Do you want to remove {{ membership.user.fullname }} from {{ membership.project.title }}?
+            Do you want to remove {{ membership.user.fullname }} from {{ membership.project.full_title }}?
           {% endfragment %}
           {% form_legend text=legend_text %}
 

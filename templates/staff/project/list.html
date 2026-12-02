@@ -70,7 +70,7 @@
           {% #list_group small=True %}
             {% for project in object_list %}
               {% #list_group_item type="Projects" href=project.get_staff_url %}
-                {{ project.title }}
+                {{ project.full_title }}
               {% /list_group_item %}
             {% endfor %}
           {% /list_group %}

@@ -2,7 +2,7 @@
 
 {% load django_vite %}
 
-{% block metatitle %}Edit {{ project.title }}: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
+{% block metatitle %}Edit {{ project.full_title }}: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
 
 {% block breadcrumbs %}
   {% #breadcrumbs %}
@@ -10,13 +10,13 @@
     {% url "staff:project-list" as staff_project_list_url %}
     {% breadcrumb title="Staff area" url=staff_url %}
     {% breadcrumb title="Projects" url=staff_project_list_url %}
-    {% breadcrumb title=project.title url=project.get_staff_url %}
+    {% breadcrumb title=project.full_title url=project.get_staff_url %}
     {% breadcrumb title="Edit" active=True %}
   {% /breadcrumbs %}
 {% endblock breadcrumbs %}
 
 {% block hero %}
-  {% staff_hero title="Edit: "|add:project.title %}
+  {% staff_hero title="Edit: "|add:project.full_title %}
 {% endblock hero %}
 
 {% block content %}
