@@ -354,33 +354,31 @@ class Project(models.Model):
 
     @property
     def full_identifier(self):
-        """Return a string representing project identifier for non-public display.
+        """Return a string representing project identifier for non-public display."""
+        return f"{self.number}"
 
-        For now, only approved categories' identifiers are displayed. See
-        Slack and https://github.com/opensafely-core/job-server/issues/6037.
+    @property
+    def full_title(self):
+        """Return string for non-public display with project identifier and name."""
+        return f"{self.full_identifier} - {self.name}"
 
-        https://bennettoxford.slack.com/archives/C068NDYALSF/p1785771263091209?thread_ts=1785152219.125399&cid=C068NDYALSF
-        """
+    @property
+    def public_identifier(self):
+        """Return a string representing project identifier for public display,
+        or the emtpy string for projects that do not display their project
+        identifier publically."""
         allowed_categories = {ProjectCategory.LEGACY_APPROVED, ProjectCategory.APPROVED}
         if ProjectCategory.from_identifier(self.number) in allowed_categories:
             return f"{self.number}"
         return ""
 
     @property
-    def full_title(self):
-        if self.full_identifier:
-            return f"{self.full_identifier} - {self.name}"
-        return self.name
-
-    @property
-    def public_identifier(self):
-        """Return a string representing project identifier for public display."""
-        return self.full_identifier
-
-    @property
     def public_title(self):
-        """Return string for public display with project number and name."""
-        return self.full_title
+        """Return string for public display with project identifier and name,
+        or just the name if the identifier is not displayed publically."""
+        if self.public_identifier:
+            return f"{self.public_identifier} - {self.name}"
+        return self.name
 
     @functional.cached_property
     def org(self):
