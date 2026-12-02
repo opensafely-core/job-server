@@ -33,8 +33,6 @@ class ProjectCategory(models.TextChoices):
     )
     """Approved research activity under the 2025 or later Directions and the
     NHSE-managed approval process"""
-    UNKNOWN = "unknown", "(Unknown category)"
-    """Unknown category, fallback option."""
 
     def may_be_created(self):
         """True if the project category may be created in the future, else False.
@@ -43,6 +41,21 @@ class ProjectCategory(models.TextChoices):
         database but should not be created in future, because the Directions
         and approval process that they were created under no longer exists."""
         return self in {self.INTERNAL, self.APPROVED}
+
+    @classmethod
+    def from_identifier(cls, identifier: str):
+        """Return the ProjectCategory for which the string matches the identifier
+        format or None."""
+        if not identifier:
+            return None
+        for category, pattern in IDENTIFIER_REGEXES.items():
+            if pattern.fullmatch(identifier):
+                return category
+
+    @classmethod
+    def is_valid_identifier(cls, identifier: str) -> bool:
+        """Return True if a string matches any ProjectCategory identifier pattern."""
+        return bool(ProjectCategory.from_identifier(identifier))
 
 
 # Patterns and compiled regex for matching different possible kinds of
@@ -76,8 +89,6 @@ for that category."""
 
 ANY_IDENTIFIER_PATTERN = r"|".join(IDENTIFIER_PATTERNS.values())
 """Regex string for any valid project identifier for some category."""
-ANY_IDENTIFIER_REGEX = re.compile(ANY_IDENTIFIER_PATTERN)
-"""Compiled regex for any valid project identifier for some category."""
 
 # Only describe identifiers for Project categories that may_be_created.
 IDENTIFIER_PATTERN_DESCRIPTION = (
@@ -204,9 +215,7 @@ class Project(models.Model):
             + IDENTIFIER_PATTERN_DESCRIPTION
         ),
     )
-    category = models.TextField(
-        choices=ProjectCategory, default=ProjectCategory.UNKNOWN, max_length=20
-    )
+    category = models.TextField(choices=ProjectCategory, max_length=20)
 
     copilot_support_ends_at = models.DateTimeField(null=True, blank=True)
 
@@ -339,7 +348,7 @@ class Project(models.Model):
         if not self.slug:
             self.slug = slugify(self.name)
 
-        self.category = self.category_from_identifier(self.number)
+        self.category = ProjectCategory.from_identifier(self.number)
 
         return super().save(*args, **kwargs)
 
@@ -353,7 +362,7 @@ class Project(models.Model):
         https://bennettoxford.slack.com/archives/C068NDYALSF/p1785771263091209?thread_ts=1785152219.125399&cid=C068NDYALSF
         """
         allowed_categories = {ProjectCategory.LEGACY_APPROVED, ProjectCategory.APPROVED}
-        if self.category_from_identifier(self.number) in allowed_categories:
+        if ProjectCategory.from_identifier(self.number) in allowed_categories:
             return f"{self.number}"
         return ""
 
@@ -369,19 +378,3 @@ class Project(models.Model):
             self.collaborations.select_related("org").order_by("-is_lead", "pk").first()
         )
         return collaboration.org if collaboration else None
-
-    @classmethod
-    def category_from_identifier(cls, identifier: str) -> ProjectCategory | None:
-        """Return the ProjectCategory for which the string matches the identifier
-        format or None."""
-        if not identifier:
-            return ProjectCategory.UNKNOWN
-        for category, pattern in IDENTIFIER_REGEXES.items():
-            if pattern.fullmatch(identifier):
-                return category
-        return None
-
-    @classmethod
-    def is_valid_identifier(cls, identifier: str) -> bool:
-        """Return True if a string matches any ProjectCategory identifier pattern."""
-        return bool(cls.category_from_identifier(identifier))

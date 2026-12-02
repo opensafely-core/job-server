@@ -97,7 +97,7 @@ class AllowedNewCategoriesMixin:
         """Disallow entry of project data for project categories that may not
         be created anymore."""
         number = super().clean_number()
-        category = Project.category_from_identifier(number)
+        category = ProjectCategory.from_identifier(number)
         if (
             # It's okay if editing an existing non-createable number
             self.instance.number != number
@@ -147,7 +147,7 @@ class ProjectCreateForm(
         copilot = self.cleaned_data.get("copilot")
         if (
             not copilot
-            and Project.category_from_identifier(number) == ProjectCategory.APPROVED
+            and ProjectCategory.from_identifier(number) == ProjectCategory.APPROVED
         ):
             self.add_error(
                 "copilot",
