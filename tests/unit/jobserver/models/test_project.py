@@ -328,7 +328,7 @@ def test_project_str():
 )
 def test_identifiers(identifier, expected_full, expected_public):
     """Test that the Project.full_identifier and public_identifier @properties
-    returns expected values."""
+    return expected values."""
     project = ProjectFactory(number=identifier)
     assert project.full_identifier == expected_full
     assert project.public_identifier == expected_public
@@ -345,7 +345,7 @@ def test_identifiers(identifier, expected_full, expected_public):
 )
 def test_titles(identifier, expected_full, expected_public):
     """Test that the Project.full_title and public_title @properties
-    returns expected values."""
+    return expected values."""
     project = ProjectFactory(name="X", number=identifier)
     assert project.full_title == expected_full
     assert project.public_title == expected_public
