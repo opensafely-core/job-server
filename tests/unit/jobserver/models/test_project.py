@@ -441,7 +441,7 @@ def test_project_populates_category(number, expected_category):
 @pytest.mark.parametrize(
     "identifier,expected_full,expected_public",
     [
-        ("INTERNAL-0123", "INTERNAL-0123", ""),
+        ("INTERNAL-0123", "INTERNAL-0123", "INTERNAL-0123"),
         ("LEGACY-0123", "LEGACY-0123", ""),
         ("123", "123", "123"),
         ("POS-2026-2001", "POS-2026-2001", "POS-2026-2001"),
