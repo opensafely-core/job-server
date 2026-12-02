@@ -334,14 +334,19 @@ def test_identifiers(identifier, expected_full, expected_public):
     assert project.public_identifier == expected_public
 
 
-def test_project_titles():
-    project = ProjectFactory(name="leg", number="LEGACY-0123")
-    assert project.full_title == "LEGACY-0123 - leg"
-    assert project.public_title == "leg"
-
-    project = ProjectFactory(name="test", number="123")
-    assert project.full_title == "123 - test"
-    assert project.public_title == "123 - test"
+@pytest.mark.parametrize(
+    "identifier,expected_full,expected_public",
+    [
+        ("INTERNAL-0123", "INTERNAL-0123 - X", "INTERNAL-0123 - X"),
+        ("LEGACY-0123", "LEGACY-0123 - X", "X"),
+        ("123", "123 - X", "123 - X"),
+        ("POS-2026-2001", "POS-2026-2001 - X", "POS-2026-2001 - X"),
+    ],
+)
+def test_titles(identifier, expected_full, expected_public):
+    project = ProjectFactory(name="X", number=identifier)
+    assert project.full_title == expected_full
+    assert project.public_title == expected_public
 
 
 def test_project_org():
