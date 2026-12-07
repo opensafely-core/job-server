@@ -31,7 +31,7 @@ class Index(View):
 
         projects = [
             {
-                "name": m.project.title,
+                "name": m.project.full_title,
                 "url": m.project.get_absolute_url(),
             }
             for m in self.request.user.project_memberships.select_related(

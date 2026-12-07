@@ -36,7 +36,7 @@ def notify_application(
 def notify_copilots_project_added(
     project, channel=settings.COPILOT_SUPPORT_SLACK_CHANNEL
 ):
-    project_url = slack.link(project.get_staff_url(), project.title)
+    project_url = slack.link(project.get_staff_url(), project.full_title)
     user_url = slack.link(
         project.created_by.get_staff_url(), project.created_by.fullname
     )

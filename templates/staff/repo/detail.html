@@ -133,7 +133,7 @@
       {% #list_group %}
         {% for project in projects %}
           {% #list_group_item href=project.get_staff_url %}
-            {{ project.title }}
+            {{ project.full_title }}
           {% /list_group_item %}
         {% empty %}
           {% list_group_empty icon=True title="No projects" %}

@@ -279,7 +279,7 @@ class UserOrgsForm(forms.Form):
 
 class WorkspaceModelChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
-        return obj.title
+        return obj.full_title
 
 
 class WorkspaceEditForm(forms.ModelForm):

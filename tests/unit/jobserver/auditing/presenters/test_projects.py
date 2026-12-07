@@ -18,7 +18,7 @@ def test_created_with_known_objects():
 
     assert output.context["created_at"] == event.created_at
 
-    assert output.context["project"].display_value == project.name
+    assert output.context["project"].display_value == project.full_title
     assert output.context["project"].link == project.get_staff_url()
 
     assert output.template_name == "staff/auditable_events/project/created.html"

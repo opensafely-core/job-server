@@ -1,6 +1,6 @@
 {% extends "staff/base.html" %}
 
-{% block metatitle %}{{ project.title }}: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
+{% block metatitle %}{{ project.full_title }}: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
 
 {% block breadcrumbs %}
   {% #breadcrumbs %}
@@ -8,7 +8,7 @@
     {% url "staff:project-list" as staff_project_list_url %}
     {% breadcrumb title="Staff area" url=staff_url %}
     {% breadcrumb title="Projects" url=staff_project_list_url %}
-    {% breadcrumb title=project.title url=project.get_staff_url %}
+    {% breadcrumb title=project.full_title url=project.get_staff_url %}
     {% breadcrumb title="Link to an Application" active=True %}
   {% /breadcrumbs %}
 {% endblock breadcrumbs %}
@@ -19,7 +19,7 @@
       Projects for external researchers should all have an approved
       application linked to them. Use this form to find the application and
       link it to the
-      {% link href=project.get_staff_url text=project.title %}
+      {% link href=project.get_staff_url text=project.full_title %}
       project.
     </p>
   {% /staff_hero %}
@@ -42,7 +42,7 @@
                 {% csrf_token %}
                 <input type="hidden" name="application" value="{{ application.pk }}">
                 {% #button type="submit" variant="primary" small=True %}
-                  Link <span class="sr-only">from {{ project.title }}</span>
+                  Link <span class="sr-only">from {{ project.full_title }}</span>
                 {% /button %}
               </form>
             </div>

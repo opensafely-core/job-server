@@ -313,19 +313,42 @@ def test_project_populates_slug():
 
 
 def test_project_str():
-    project = ProjectFactory(name="Very Good Project")
-    assert str(project) == "Very Good Project"
-
     project = ProjectFactory(name="Another Very Good Project", number="42")
     assert str(project) == "42 - Another Very Good Project"
 
 
-def test_project_title():
-    project = ProjectFactory(number="LEGACY-0123")
-    assert project.title == project.name
+@pytest.mark.parametrize(
+    "identifier,expected_full,expected_public",
+    [
+        ("INTERNAL-0123", "INTERNAL-0123", "INTERNAL-0123"),
+        ("LEGACY-0123", "LEGACY-0123", ""),
+        ("123", "123", "123"),
+        ("POS-2026-2001", "POS-2026-2001", "POS-2026-2001"),
+    ],
+)
+def test_identifiers(identifier, expected_full, expected_public):
+    """Test that the Project.full_identifier and public_identifier @properties
+    return expected values."""
+    project = ProjectFactory(number=identifier)
+    assert project.full_identifier == expected_full
+    assert project.public_identifier == expected_public
 
-    project = ProjectFactory(name="test", number="123")
-    assert project.title == "123 - test"
+
+@pytest.mark.parametrize(
+    "identifier,expected_full,expected_public",
+    [
+        ("INTERNAL-0123", "INTERNAL-0123 - X", "INTERNAL-0123 - X"),
+        ("LEGACY-0123", "LEGACY-0123 - X", "X"),
+        ("123", "123 - X", "123 - X"),
+        ("POS-2026-2001", "POS-2026-2001 - X", "POS-2026-2001 - X"),
+    ],
+)
+def test_titles(identifier, expected_full, expected_public):
+    """Test that the Project.full_title and public_title @properties
+    return expected values."""
+    project = ProjectFactory(name="X", number=identifier)
+    assert project.full_title == expected_full
+    assert project.public_title == expected_public
 
 
 def test_project_org():
@@ -437,18 +460,3 @@ def test_category_from_identifier_methods(identifier, expected_category, expecte
 def test_project_populates_category(number, expected_category):
     """Test that Project.save sets the correct category on save."""
     assert ProjectFactory(number=number).category == expected_category
-
-
-@pytest.mark.parametrize(
-    "identifier,expected_str",
-    [
-        ("INTERNAL-0123", ""),
-        ("LEGACY-0123", ""),
-        ("123", "123"),
-        ("POS-2026-2001", "POS-2026-2001"),
-    ],
-)
-def test_full_identifier(identifier, expected_str):
-    """Test that the Project.full_identifier property returns expected
-    values."""
-    assert ProjectFactory(number=identifier).full_identifier == expected_str

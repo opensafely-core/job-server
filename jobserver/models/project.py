@@ -36,13 +36,18 @@ class ProjectCategory(models.TextChoices):
     """Approved research activity under the 2025 or later Directions and the
     NHSE-managed approval process"""
 
-    def may_be_created(self):
+    def may_be_created(self) -> bool:
         """True if the project category may be created in the future, else False.
 
         We have several historical categories of project that exist in the
         database but should not be created in future, because the Directions
         and approval process that they were created under no longer exists."""
         return self in {self.INTERNAL, self.APPROVED}
+
+    def display_identifier_publically(self) -> bool:
+        """True if the identifier of projects in this category should be
+        displayed publically, else False."""
+        return self in {self.INTERNAL, self.APPROVED, self.LEGACY_APPROVED}
 
     @classmethod
     def from_identifier(cls, identifier: str) -> ProjectCategory | None:
@@ -300,7 +305,7 @@ class Project(models.Model):
         ]
 
     def __str__(self):
-        return self.title
+        return self.full_title
 
     def get_absolute_url(self):
         return reverse(
@@ -355,23 +360,36 @@ class Project(models.Model):
         return super().save(*args, **kwargs)
 
     @property
+    def category_obj(self):
+        """Return ProjectCategory instance corresponding to this project's
+        category field."""
+        return ProjectCategory(self.category)
+
+    @property
     def full_identifier(self):
-        """Return a string representing project identifier for public display.
+        """Return a string representing project identifier for non-public display."""
+        return f"{self.number}"
 
-        For now, only approved categories' identifiers are displayed. See
-        Slack and https://github.com/opensafely-core/job-server/issues/6037.
+    @property
+    def full_title(self):
+        """Return string for non-public display with project identifier and name."""
+        return f"{self.full_identifier} - {self.name}"
 
-        https://bennettoxford.slack.com/archives/C068NDYALSF/p1785771263091209?thread_ts=1785152219.125399&cid=C068NDYALSF
-        """
-        allowed_categories = {ProjectCategory.LEGACY_APPROVED, ProjectCategory.APPROVED}
-        if ProjectCategory.from_identifier(self.number) in allowed_categories:
+    @property
+    def public_identifier(self):
+        """Return a string representing project identifier for public display,
+        or the emtpy string for projects that do not display their project
+        identifier publically."""
+        if self.category_obj.display_identifier_publically():
             return f"{self.number}"
         return ""
 
     @property
-    def title(self):
-        if self.full_identifier:
-            return f"{self.full_identifier} - {self.name}"
+    def public_title(self):
+        """Return string for public display with project identifier and name,
+        or just the name if the identifier is not displayed publically."""
+        if self.public_identifier:
+            return f"{self.public_identifier} - {self.name}"
         return self.name
 
     @functional.cached_property

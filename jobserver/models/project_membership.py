@@ -58,7 +58,7 @@ class ProjectMembership(ImmutableModelMixin, models.Model):
         unique_together = ["project", "user"]
 
     def __str__(self):
-        return f"{self.user.username} | {self.project.title}"
+        return f"{self.user.username} | {self.project.full_title}"
 
     def get_staff_edit_url(self):
         return reverse(

@@ -47,9 +47,9 @@ def test_projectmembership_get_staff_remove_url(project_membership):
 
 
 def test_projectmembership_str(project_membership):
-    project = ProjectFactory(name="DataLab")
+    project = ProjectFactory(name="DataLab", number="123")
     user = UserFactory(username="ben")
 
     membership = project_membership(project=project, user=user)
 
-    assert str(membership) == "ben | DataLab"
+    assert str(membership) == "ben | 123 - DataLab"

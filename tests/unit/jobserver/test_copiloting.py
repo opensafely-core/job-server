@@ -27,7 +27,7 @@ def test_notify_impending_copilot_windows_closing_multiple_projects(slack_messag
         end_date = naturalday(project.copilot_support_ends_at)
         url = furl(settings.BASE_URL)
         url.path = project.get_staff_url()
-        return f"\n * <{url.url}|{project.title}> ({end_date})"
+        return f"\n * <{url.url}|{project.name}> ({end_date})"
 
     expected = f"Projects with support window ending soon:{line(project1)}{line(project2)}{line(project3)}"
 
@@ -65,7 +65,7 @@ def test_notify_impending_copilot_windows_closing_one_project(slack_messages):
     end_date = naturalday(project.copilot_support_ends_at)
     url = furl(settings.BASE_URL)
     url.path = project.get_staff_url()
-    line = f"\n * <{url.url}|{project.title}> ({end_date})"
+    line = f"\n * <{url.url}|{project.name}> ({end_date})"
     expected = f"Projects with support window ending soon:{line}"
 
     assert len(slack_messages) == 1
