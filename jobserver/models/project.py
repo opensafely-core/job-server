@@ -36,7 +36,7 @@ class ProjectCategory(models.TextChoices):
     """Approved research activity under the 2025 or later Directions and the
     NHSE-managed approval process"""
 
-    def may_be_created(self):
+    def may_be_created(self) -> bool:
         """True if the project category may be created in the future, else False.
 
         We have several historical categories of project that exist in the
@@ -44,7 +44,7 @@ class ProjectCategory(models.TextChoices):
         and approval process that they were created under no longer exists."""
         return self in {self.INTERNAL, self.APPROVED}
 
-    def display_identifier_publically(self):
+    def display_identifier_publically(self) -> bool:
         """True if the identifier of projects in this category should be
         displayed publically, else False."""
         return self in {self.INTERNAL, self.APPROVED, self.LEGACY_APPROVED}
