@@ -28,7 +28,7 @@ charset-normalizer==3.5.3
     # via requests
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
-coverage==7.17.4
+coverage==7.18.0
 cryptography==50.0.2
     # via
     #   pyjwt
@@ -59,7 +59,7 @@ django==5.2.19
     #   jobserver
     #   slippers
     #   social-auth-app-django
-django-anymail==15.2
+django-anymail==15.3
     # via jobserver
 django-csp==4.0
     # via jobserver
@@ -68,7 +68,7 @@ django-extensions==4.1
     # via jobserver
 django-htmx==1.29.0
     # via jobserver
-django-ipware==8.0.0
+django-ipware==9.0.1
     # via django-structlog
 django-permissions-policy==4.34.0
     # via jobserver
@@ -85,7 +85,7 @@ execnet==2.1.2
 factory-boy==3.3.3
 faker==40.63.0
     # via factory-boy
-filelock==4.3.0
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -109,7 +109,7 @@ idna==3.20
     #   requests
 iniconfig==2.3.1
     # via pytest
-markdown==3.11.3
+markdown==3.11.4
     # via jobserver
 nh3==0.3.8
     # via jobserver
@@ -182,13 +182,13 @@ opentelemetry-util-http==0.66b2
     #   opentelemetry-instrumentation-wsgi
 orderedmultidict==1.0.2
     # via furl
-packaging==26.3
+packaging==26.4
     # via
     #   django-csp
     #   opentelemetry-instrumentation
     #   pytest
     #   virtualenv
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via virtualenv
 playwright==1.65.2
     # via pytest-playwright
@@ -226,7 +226,7 @@ pytest==9.2.0
     #   pytest-socket
     #   pytest-xdist
 pytest-django==4.14.0
-pytest-env==1.8.7
+pytest-env==1.8.8
 pytest-freezer==0.4.9
 pytest-icdiff==0.9
 pytest-mock==3.17.0
@@ -235,11 +235,11 @@ pytest-socket==0.8.1
 pytest-xdist==3.8.0
 python-dateutil==4.0.0
     # via freezegun
-python-discovery==1.9.6
+python-discovery==1.9.8
     # via virtualenv
 python-dotenv==1.2.4
     # via pytest-env
-python-ipware==4.1.1
+python-ipware==5.0.1
     # via django-ipware
 python-slugify==9.2.0
     # via pytest-playwright
@@ -271,7 +271,7 @@ ruamel-yaml-clib==0.2.15
 ruff==0.17.6
 ruyaml==0.91.0
     # via opensafely-pipeline
-sentry-sdk==2.75.0
+sentry-sdk==3.0.1
     # via jobserver
 setuptools==84.2.1
     # via ruyaml
@@ -283,9 +283,9 @@ slack-sdk==3.48.0
     # via jobserver
 slippers==0.7.1
     # via jobserver
-social-auth-app-django==8.1.0
+social-auth-app-django==8.2.0
     # via jobserver
-social-auth-core==7.2.0
+social-auth-core==7.3.0
     # via
     #   jobserver
     #   social-auth-app-django
@@ -327,7 +327,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.15.12
+virtualenv==21.15.14
     # via pre-commit
 whitenoise==6.12.0
     # via jobserver
