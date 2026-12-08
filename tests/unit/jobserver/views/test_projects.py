@@ -286,8 +286,8 @@ def test_projectdetail_shows_edit_project_for_user_with_manage_permission(
 
 @pytest.mark.parametrize("internal", [True, False])
 def test_projectdetail_internal(rf, internal):
-    slug = "opensafely-internal" if internal else "test slug"
-    project = ProjectFactory(org=OrgFactory(), slug=slug)
+    number = "INTERNAL-0001" if internal else "POS-2026-2001"
+    project = ProjectFactory(org=OrgFactory(), number=number)
 
     request = rf.get("/")
     request.user = AnonymousUser()

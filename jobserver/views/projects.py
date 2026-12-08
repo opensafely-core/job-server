@@ -17,7 +17,15 @@ from jobserver.utils import set_from_qs
 from ..authorization import has_permission
 from ..authorization.permissions import Permission
 from ..github import GitHubError, _get_github_api
-from ..models import Job, JobRequest, Project, PublishRequest, Repo, Snapshot
+from ..models import (
+    Job,
+    JobRequest,
+    Project,
+    ProjectCategory,
+    PublishRequest,
+    Repo,
+    Snapshot,
+)
 
 
 # Create a global threadpool for getting repos.  This lets us have a single
@@ -85,7 +93,7 @@ class ProjectDetail(View):
                 key=operator.itemgetter("name"),
             )
 
-        display_internal_banner = project.slug == "opensafely-internal"
+        display_internal_banner = project.category == ProjectCategory.INTERNAL
 
         context = {
             "can_create_workspaces": can_create_workspaces,
