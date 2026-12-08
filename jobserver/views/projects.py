@@ -93,13 +93,18 @@ class ProjectDetail(View):
                 key=operator.itemgetter("name"),
             )
 
-        display_internal_banner = project.category == ProjectCategory.INTERNAL
+        if project.category == ProjectCategory.INTERNAL:
+            display_category_banner = "internal"
+        elif project.category == ProjectCategory.LEGACY:
+            display_category_banner = "legacy"
+        else:
+            display_category_banner = None
 
         context = {
             "can_create_workspaces": can_create_workspaces,
             "can_manage_project": can_manage_project,
             "can_view_workspace_statuses": can_view_workspace_statuses,
-            "display_internal_banner": display_internal_banner,
+            "display_category_banner": display_category_banner,
             "first_job_ran_at": first_job_ran_at,
             "memberships": memberships,
             "outputs": self.get_outputs(workspaces),
