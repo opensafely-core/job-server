@@ -309,6 +309,12 @@ def test_projectdetail_category(rf, category):
     assert internal_banner == (category == "internal")
     assert legacy_banner == (category == "legacy")
 
+    # If a category banner is displayed the project purpose link should
+    # not be displayed, and vice versa. This is because the banner explains the
+    # absence of the project purpose.
+    project_purpose_link = "test-project-purpose" in response.rendered_content
+    assert project_purpose_link == (category not in ("internal", "legacy"))
+
 
 def test_projectdetail_unknown_project(rf):
     request = rf.get("/")
