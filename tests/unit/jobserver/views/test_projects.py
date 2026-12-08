@@ -284,9 +284,16 @@ def test_projectdetail_shows_edit_project_for_user_with_manage_permission(
     assert "Edit project" in response.rendered_content
 
 
-@pytest.mark.parametrize("internal", [True, False])
-def test_projectdetail_internal(rf, internal):
-    number = "INTERNAL-0001" if internal else "POS-2026-2001"
+@pytest.mark.parametrize("category", ["internal", "legacy", "other"])
+def test_projectdetail_category(rf, category):
+    """Test that category-based differences on the project detail page display
+    correctly."""
+    if category == "internal":
+        number = "INTERNAL-0001"
+    elif category == "legacy":
+        number = "LEGACY-0001"
+    else:
+        number = "POS-2026-2001"
     project = ProjectFactory(org=OrgFactory(), number=number)
 
     request = rf.get("/")
@@ -296,7 +303,11 @@ def test_projectdetail_internal(rf, internal):
         request, project_slug=project.slug
     )
 
-    assert internal == ("test-internal-alert" in response.rendered_content)
+    # The correct category banner (or none) is displayed.
+    internal_banner = "test-internal-alert" in response.rendered_content
+    legacy_banner = "test-legacy-alert" in response.rendered_content
+    assert internal_banner == (category == "internal")
+    assert legacy_banner == (category == "legacy")
 
 
 def test_projectdetail_unknown_project(rf):
