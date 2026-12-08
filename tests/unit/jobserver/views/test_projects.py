@@ -284,6 +284,21 @@ def test_projectdetail_shows_edit_project_for_user_with_manage_permission(
     assert "Edit project" in response.rendered_content
 
 
+@pytest.mark.parametrize("internal", [True, False])
+def test_projectdetail_internal(rf, internal):
+    slug = "opensafely-internal" if internal else "test slug"
+    project = ProjectFactory(org=OrgFactory(), slug=slug)
+
+    request = rf.get("/")
+    request.user = AnonymousUser()
+
+    response = ProjectDetail.as_view(get_github_api=FakeGitHubAPI)(
+        request, project_slug=project.slug
+    )
+
+    assert internal == ("test-internal-alert" in response.rendered_content)
+
+
 def test_projectdetail_unknown_project(rf):
     request = rf.get("/")
     request.user = UserFactory()
