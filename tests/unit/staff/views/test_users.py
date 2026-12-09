@@ -379,16 +379,23 @@ def test_userdetailwithoauth_post_success(
     project_membership(project=project1, user=user)
     project_membership(project=project2, user=user)
 
-    request = rf.post("/", {"backends": [backend.slug], "fullname": user.fullname})
+    request = rf.post(
+        "/",
+        {
+            "backends": [backend.slug],
+            "fullname": "new fullname",
+        },
+    )
     request.user = staff_area_administrator
 
     response = UserDetailWithOAuth.as_view()(request, username=user.username)
 
     assert response.status_code == 302, response.context_data["form"].errors
-    assert response.url == user.get_staff_url()
-
     user.refresh_from_db()
+
+    assert response.url == user.get_staff_url()
     assert set_from_qs(user.backends.all()) == {backend.pk}
+    assert user.fullname == "new fullname"
 
 
 def test_userdetailwithoauth_post_with_unknown_backend(
