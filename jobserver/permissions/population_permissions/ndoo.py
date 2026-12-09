@@ -116,6 +116,7 @@ PROJECTS_WITH_NDOO_PERMISSION = {
     "POS-2026-3021",  # Population and Wellbeing Dataset (PWD) validation via OpenSAFELY
     "INTERNAL-0004",  # OpenSAFELY Internal 4: NDOO patients; no T1OO patients; no non-activated practices
     "INTERNAL-0006",  # OpenSAFELY Internal 6: NDOO patients; no T1OO patients; non-activated practices
+    "POS-2026-3022",  # DOACs vs Warfarin in CKD (A target trial emulation in OS)
 }
 
 
