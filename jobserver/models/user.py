@@ -43,6 +43,11 @@ class UserQuerySet(models.QuerySet):
         return self.with_permission(copilot_permission)
 
 
+def normalize_username_unicode(username: str) -> str:
+    """Normalize a username string with NKFC unicode form."""
+    return unicodedata.normalize("NFKC", username)
+
+
 class UserManager(models.Manager):
     use_in_migrations = True
 
@@ -60,7 +65,7 @@ class UserManager(models.Manager):
         kwargs["email"] = kwargs.get("email", "").lower()
         # Normalize username unicode to avoid multiple representations of the same
         # username.
-        kwargs["username"] = unicodedata.normalize("NFKC", kwargs.get("username", ""))
+        kwargs["username"] = normalize_username_unicode(kwargs.get("username", ""))
         password = kwargs.pop("password", None)
         if password:
             kwargs["password"] = make_password(password)
