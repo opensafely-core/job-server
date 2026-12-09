@@ -16,6 +16,7 @@ from jobserver.models import (
     Workspace,
 )
 from jobserver.models.project import IDENTIFIER_PATTERN_DESCRIPTION
+from jobserver.models.user import normalize_username_unicode
 
 
 def user_label_from_instance(obj):
@@ -241,9 +242,11 @@ class ResearcherRegistrationEditForm(forms.ModelForm):
 
 class UserForm(forms.Form):
     fullname = forms.CharField(required=False)
+    username = forms.CharField(required=False)
 
     def __init__(self, *, available_backends, **kwargs):
         fullname = kwargs.pop("fullname")
+        username = kwargs.pop("username")
 
         super().__init__(**kwargs)
 
@@ -256,10 +259,20 @@ class UserForm(forms.Form):
             widget=forms.CheckboxSelectMultiple,
         )
         self.fields["fullname"].initial = fullname
+        self.fields["username"].initial = username
 
     def clean_backends(self):
         """Convert backend names to Backend instances"""
         return Backend.objects.filter(slug__in=self.cleaned_data["backends"])
+
+    def clean_username(self):
+        """Normalize username and ensure uniqueness."""
+        normalized_username = normalize_username_unicode(self.cleaned_data["username"])
+        if User.objects.filter(username=normalized_username).exists():
+            raise forms.ValidationError(
+                f"User with username '{normalized_username}' already exists"
+            )
+        return normalized_username
 
 
 class UserOrgsForm(forms.Form):

@@ -384,6 +384,7 @@ def test_userdetailwithoauth_post_success(
         {
             "backends": [backend.slug],
             "fullname": "new fullname",
+            "username": "new username",
         },
     )
     request.user = staff_area_administrator
@@ -396,6 +397,7 @@ def test_userdetailwithoauth_post_success(
     assert response.url == user.get_staff_url()
     assert set_from_qs(user.backends.all()) == {backend.pk}
     assert user.fullname == "new fullname"
+    assert user.username == "new username"
 
 
 def test_userdetailwithoauth_post_with_unknown_backend(
