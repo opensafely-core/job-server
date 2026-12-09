@@ -17,7 +17,15 @@ from jobserver.utils import set_from_qs
 from ..authorization import has_permission
 from ..authorization.permissions import Permission
 from ..github import GitHubError, _get_github_api
-from ..models import Job, JobRequest, Project, PublishRequest, Repo, Snapshot
+from ..models import (
+    Job,
+    JobRequest,
+    Project,
+    ProjectCategory,
+    PublishRequest,
+    Repo,
+    Snapshot,
+)
 
 
 # Create a global threadpool for getting repos.  This lets us have a single
@@ -85,10 +93,22 @@ class ProjectDetail(View):
                 key=operator.itemgetter("name"),
             )
 
+        # Some categories of project do not have a project purpose page. We
+        # should explain their purpose and hide the project purpose link.
+        if project.category == ProjectCategory.INTERNAL:
+            display_category_banner = "internal"
+        elif project.category == ProjectCategory.LEGACY:
+            display_category_banner = "legacy"
+        else:
+            display_category_banner = None
+        display_project_purpose_link = not bool(display_category_banner)
+
         context = {
             "can_create_workspaces": can_create_workspaces,
             "can_manage_project": can_manage_project,
             "can_view_workspace_statuses": can_view_workspace_statuses,
+            "display_category_banner": display_category_banner,
+            "display_project_purpose_link": display_project_purpose_link,
             "first_job_ran_at": first_job_ran_at,
             "memberships": memberships,
             "outputs": self.get_outputs(workspaces),
