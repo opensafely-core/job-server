@@ -169,6 +169,7 @@ class UserDetailWithOAuth(UpdateView):
             backend.memberships.create(user=self.object, created_by=self.request.user)
 
         self.object.fullname = form.cleaned_data["fullname"]
+        self.object.username = form.cleaned_data["username"]
         self.object.save()
 
         return redirect(self.object.get_staff_url())
@@ -203,6 +204,7 @@ class UserDetailWithOAuth(UpdateView):
         return kwargs | {
             "available_backends": Backend.objects.order_by("slug"),
             "fullname": self.object.fullname,
+            "username": self.object.username,
         }
 
     def get_initial(self):
