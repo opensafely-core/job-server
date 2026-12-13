@@ -1031,7 +1031,7 @@ dev = [
 requires-dist = [
     { name = "argon2-cffi" },
     { name = "dj-database-url" },
-    { name = "django", specifier = ">=5.2,<6.0" },
+    { name = "django", specifier = ">=5.2.20,<6.0" },
     { name = "django-anymail", extras = ["mailgun"] },
     { name = "django-csp" },
     { name = "django-extensions" },
