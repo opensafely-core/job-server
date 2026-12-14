@@ -3,7 +3,6 @@ name: National Data Opt-Out request
 about: Request from the service team to allow projects to query patients who have opted out under NDOO
 title: Add projects to NDOO permissions list
 labels: "tech-support-ndoo"
-assignees: ""
 ---
 
 Add projects to the National Data Opt-Out permissions list. This will grant the projects permission to query patients with any NDOO status.
