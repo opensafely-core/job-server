@@ -29,7 +29,7 @@
     {% #card title="Details" %}
       {% #description_list %}
         {% #description_item title="Created by" %}
-          {% link href=redirect.created_by.get_staff_url text=redirect.created_by.display_name %}
+          <a class="link" href="{{ redirect.created_by.get_staff_url }}">{{ redirect.created_by.display_name }}</a>
         {% /description_item %}
 
         {% #description_item title="Created at" %}
@@ -40,7 +40,7 @@
 
         {% if redirect.updated_by %}
           {% #description_item title="Updated by" %}
-            {% link href=redirect.updated_by.get_staff_url text=redirect.updated_by.display_name %}
+            <a class="link" href="{{ redirect.updated_by.get_staff_url }}">{{ redirect.updated_by.display_name }}</a>
           {% /description_item %}
 
           {% #description_item title="Updated at" %}
@@ -61,15 +61,15 @@
     {% #card title="Redirect" %}
       {% #description_list %}
         {% #description_item title="From" %}
-          {% link href=redirect.old_url text=redirect.old_url %}
+          <a class="link" href="{{ redirect.old_url }}">{{ redirect.old_url }}</a>
         {% /description_item %}
 
         {% #description_item title="To" %}
-          {% link href=redirect.obj.get_absolute_url text=redirect.obj.get_absolute_url %}
+          <a class="link" href="{{ redirect.obj.get_absolute_url }}">{{ redirect.obj.get_absolute_url }}</a>
         {% /description_item %}
 
         {% #description_item title="Redirect type" %}
-          {{ redirect.type }}: {% link href=redirect.obj.get_staff_url text=redirect.obj.name %}
+          {{ redirect.type }}: <a class="link" href="{{ redirect.obj.get_staff_url }}">{{ redirect.obj.name }}</a>
         {% /description_item %}
       {% /description_list %}
     {% /card %}

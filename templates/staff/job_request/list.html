@@ -92,7 +92,7 @@
         </form>
         {% if request.GET.q %}
           <p class="mt-3">
-            {% link href=staff_job_request_list_url text="Clear search" %}
+            <a class="link" href="{{ staff_job_request_list_url }}">Clear search</a>
           </p>
         {% endif %}
       {% /card %}

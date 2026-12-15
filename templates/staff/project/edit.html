@@ -71,7 +71,7 @@
           {% if user_can_link_applications %}
             {% #alert variant="warning" class="mb-" %}
               If you are looking to link to an application created on this site use "Find and Link"
-              {% link href=project.get_staff_url text="on the Project page" append_after="." %}
+              <a class="link" href="{{ project.get_staff_url }}">on the Project page</a>.
             {% /alert %}
           {% else %}
             {% #alert variant="warning" class="mb-" %}

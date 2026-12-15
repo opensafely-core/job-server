@@ -37,7 +37,13 @@
           If the org doesn't exist, you can
           {% url "staff:org-create" as staff_org_create_url %}
           {% var new_org_url=staff_org_create_url|add:"?next="|add:request.path %}
-          {% link href=new_org_url text="add a new org" append_after="." hx-get=new_org_url hx-target="dialog#addNewOrg" hx-trigger="click" %}
+          <a
+            class="link"
+            href="{{ new_org_url }}"
+            hx-get="{{ new_org_url }}"
+            hx-target="dialog#addNewOrg"
+            hx-trigger="click"
+          >add a new org</a>.
         {% endfragment %}
         {% form_select field=form.fields.org choices=form.fields.org.choices selected=form.org.value id="id_org" name="org" label="Link project to an organisation" hint_text=select_hint_text %}
 

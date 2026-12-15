@@ -142,7 +142,7 @@
 
               {% if log_path %}
                 <p class="text-slate-600">
-                  If you have VPN access you can view the log output in {% link text="Airlock" href="https://docs.opensafely.org/outputs/viewing-with-airlock/" append_after="," %} in the workspace file:
+                  If you have VPN access you can view the log output in <a class="link" href="https://docs.opensafely.org/outputs/viewing-with-airlock/">Airlock</a>, in the workspace file:
                 <pre class="text-slate-500 break-all whitespace-pre-wrap">{{ log_path }}</pre>
                 </p>
               {% endif %}
@@ -151,11 +151,11 @@
 
           {% #description_item title="Job identifier" %}
             {% url 'job-redirect' job.identifier as job_short_link_redirect %}
-            {% link href=job_short_link_redirect text=job.identifier %}
+            <a class="link" href="{{ job_short_link_redirect }}">{{ job.identifier }}</a>
           {% /description_item %}
 
           {% #description_item title="Job request" %}
-            {% link href=job.job_request.get_absolute_url text=job.job_request_id %}
+            <a class="link" href="{{ job.job_request.get_absolute_url }}">{{ job.job_request_id }}</a>
           {% /description_item %}
 
           {% #description_item title="Requested by" %}
@@ -185,18 +185,22 @@
           {% /description_item %}
 
           {% #description_item title="Git commit hash" %}
-            {% link href=job.job_request.get_repo_url text=job.job_request.sha|slice:7|default:"-" %}
+            <a class="link" href="{{ job.job_request.get_repo_url }}">{{ job.job_request.sha|slice:7|default:"-" }}</a>
           {% /description_item %}
 
           {% #description_item title="Code comparison" %}
             {% if code_compare_url %}
               <ul class="list-disc ml-4 space-y-1">
                 <li>
-                  {% link href=code_compare_url text="Compare code to the previous run on the "|add:backendName|add:" backend" class="plausible-event-name=Compare+Previous+Job" %}
+                  <a class="link plausible-event-name=Compare+Previous+Job" href="{{ code_compare_url }}">
+                    {{ "Compare code to the previous run on the "|add:backendName|add:" backend" }}
+                  </a>
                 </li>
                 {% if code_compare_succeeded_url %}
                   <li>
-                    {% link href=code_compare_succeeded_url text="Compare code to the previous successful run on the "|add:backendName|add:" backend" class="plausible-event-name=Compare+Previous+Successful+Job" %}
+                    <a class="link plausible-event-name=Compare+Previous+Successful+Job" href="{{ code_compare_succeeded_url }}">
+                      {{ "Compare code to the previous successful run on the "|add:backendName|add:" backend" }}
+                    </a>
                   </li>
                 {% endif %}
               </ul>
@@ -261,7 +265,7 @@
           <ul class="flex flex-col gap-y-1.5 list-disc text-sm">
             {% for name, link in honeycomb_links.items %}
               <li class="ml-4">
-                {% link href=link text=name new_tab=True %}
+                <a class="link" href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
               </li>
             {% endfor %}
           </ul>

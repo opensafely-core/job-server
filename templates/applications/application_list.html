@@ -15,7 +15,15 @@
 
   {% #article_header title="Applications" %}
     {% #alert variant="danger" title="Submitting applications permanently disabled" class="mb-6" %}
-      <p>We're no longer accepting applications via OpenSAFELY Jobs. You should receive information via email by Friday 27th February on the new process and how to proceed with any in-progress applications. Please contact us if you have not received the information after that date at {% link href="mailto:team@opensafely.org" new_tab=True text="team@opensafely.org" append_after="." %}</p>
+      <p>
+        We're no longer accepting applications via OpenSAFELY Jobs. You should receive information via email by Friday 27th February on the new process and how to proceed with any in-progress applications. Please contact us if you have not received the information after that date at
+        <a
+          class="link"
+          href="mailto:team@opensafely.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >team@opensafely.org</a>.
+      </p>
     {% /alert %}
   {% /article_header %}
 
@@ -27,7 +35,7 @@
             {% for application in applications %}
               <li class="flex flex-col gap-y-1 px-4 py-3 sm:px-6">
                 <div class="flex flex-row flex-wrap gap-2">
-                  {% link href=application.get_absolute_url text="Application: "|add:application.pk_hash %}
+                  <a class="link" href="{{ application.get_absolute_url }}">{{ "Application: "|add:application.pk_hash }}</a>
                   <span class="ml-auto">
                     {% if application.status == "approved_fully" or application.status == "approved_subject_to" or application.status == "completed" %}
                       {% pill sr_only="Status:" variant="success" text=application.get_status_display %}
@@ -60,7 +68,7 @@
             {% for application in deleted_applications %}
               <li class="flex flex-col gap-y-1 px-4 py-3 sm:px-6">
                 <div class="flex flex-row flex-wrap gap-2 justify-between">
-                  {% link href=application.get_absolute_url text="Application: "|add:application.pk_hash %}
+                  <a class="link" href="{{ application.get_absolute_url }}">{{ "Application: "|add:application.pk_hash }}</a>
                   <form method="POST" action="{{ application.get_restore_url }}">
                     {% csrf_token %}
                     {% #button variant="danger" small=True type="submit" %}Restore{% /button %}

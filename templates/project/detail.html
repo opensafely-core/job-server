@@ -21,7 +21,7 @@
     {% #alert variant="warning" title="This is an internal OpenSAFELY project" class="mb-6 test-internal-alert" %}
       This project exists for internal purposes only.
       More information can be found in the
-      {% link text="OpenSAFELY data access policy" href="https://docs.opensafely.org/data-access-policy/#development-and-maintenance" append_after="." %}
+      <a class="link" href="https://docs.opensafely.org/data-access-policy/#development-and-maintenance">OpenSAFELY data access policy</a>.
     {% /alert %}
   {% elif display_category_banner == "legacy" %}
     {% #alert variant="warning" title="This is a legacy OpenSAFELY project" class="mb-6 test-legacy-alert" %}
@@ -31,7 +31,7 @@
       Regulations 2002 – COPI Regulations.
 
       This project was created prior to full processes being in place for linkage to the
-      {% link text="OpenSAFELY projects page" href="https://www.opensafely.org/projects/" append_after="." %}
+      <a class="link" href="https://www.opensafely.org/projects/">OpenSAFELY projects page</a>.
     {% /alert %}
   {% endif %}
 
@@ -69,7 +69,7 @@
       {% fragment as text %}
         <p>
           {{ project.name }} is an OpenSAFELY project from
-          {% link href=project.org.get_absolute_url text=project.org.name append_after="." %}
+          <a class="link" href="{{ project.org.get_absolute_url }}">{{ project.org.name }}</a>.
           Every time a researcher runs their analytic
           code against patient data, it is audited in public here.
         </p>
