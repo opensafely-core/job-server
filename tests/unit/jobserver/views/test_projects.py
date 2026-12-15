@@ -284,6 +284,38 @@ def test_projectdetail_shows_edit_project_for_user_with_manage_permission(
     assert "Edit project" in response.rendered_content
 
 
+@pytest.mark.parametrize("category", ["internal", "legacy", "other"])
+def test_projectdetail_category(rf, category):
+    """Test that category-based differences on the project detail page display
+    correctly."""
+    if category == "internal":
+        number = "INTERNAL-0001"
+    elif category == "legacy":
+        number = "LEGACY-0001"
+    else:
+        number = "POS-2026-2001"
+    project = ProjectFactory(org=OrgFactory(), number=number)
+
+    request = rf.get("/")
+    request.user = AnonymousUser()
+
+    response = ProjectDetail.as_view(get_github_api=FakeGitHubAPI)(
+        request, project_slug=project.slug
+    )
+
+    # The correct category banner (or none) is displayed.
+    internal_banner = "test-internal-alert" in response.rendered_content
+    legacy_banner = "test-legacy-alert" in response.rendered_content
+    assert internal_banner == (category == "internal")
+    assert legacy_banner == (category == "legacy")
+
+    # If a category banner is displayed the project purpose link should
+    # not be displayed, and vice versa. This is because the banner explains the
+    # absence of the project purpose.
+    project_purpose_link = "test-project-purpose" in response.rendered_content
+    assert project_purpose_link == (category not in ("internal", "legacy"))
+
+
 def test_projectdetail_unknown_project(rf):
     request = rf.get("/")
     request.user = UserFactory()
