@@ -79,29 +79,14 @@
                     {% else %}
                       <span class="h-5 w-5 mr-1 shrink-0 bg-white rounded-sm"></span>
                     {% endif %}
-                    <a
-                      class="link"
-                      href="{{ group.workspace.project.get_absolute_url }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >{{ group.workspace.project.name }}</a>
+                    <a class="link" href="{{ group.workspace.project.get_absolute_url }}">{{ group.workspace.project.name }}</a>
                   </span>
                 {% /table_cell %}
                 {% #table_cell class="break-words min-w-[18ch]" %}
-                  <a
-                    class="link"
-                    href="{{ group.workspace.get_absolute_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ group.workspace.name }}</a>
+                  <a class="link" href="{{ group.workspace.get_absolute_url }}">{{ group.workspace.name }}</a>
                 {% /table_cell %}
                 {% #table_cell class="min-w-[18ch] break-words" %}
-                  <a
-                    class="link"
-                    href="{{ group.created_by.get_absolute_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ group.created_by.fullname }}</a>
+                  <a class="link" href="{{ group.created_by.get_absolute_url }}">{{ group.created_by.fullname }}</a>
                 {% /table_cell %}
                 {% #table_cell %}
                   {{ group.num_completed }}/{{ group.jobs.all|length }}
