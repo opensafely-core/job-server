@@ -56,12 +56,11 @@
 
           {% #description_item title="Application" %}
             {% if application %}
-              <a class="link" href="{{ application.get_staff_url }}">{{ application.pk_hash|add:" by "|add:application.created_by.display_name }}</a>
+              <a class="link" href="{{ application.get_staff_url }}">{{ application.pk_hash }} by {{ application.created_by.display_name }}</a>
             {% else %}
               {% if user_can_link_applications %}
-                {% url "staff:project-link-application" slug=project.slug as staff_link_application_url %}
                 {# The class on the following line exists only to help automated testing that the content is as expected. #}
-                <a class="link test-link-application" href="{{ staff_link_application_url }}">Find and Link</a>
+                <a class="link test-link-application" href="{% url 'staff:project-link-application' slug=project.slug %}">Find and Link</a>
               {% endif %}
               <p class="text-md">
                 This is only relevant to projects that have an application

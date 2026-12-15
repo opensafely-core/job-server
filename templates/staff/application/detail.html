@@ -102,7 +102,7 @@
           {% for page in pages %}
             <li>
               <span class="flex flex-row items-start gap-2">
-                <a class="link mr-auto" href="{{ "#"|add:page.key }}">{{ page.title }}</a>
+                <a class="link mr-auto" href="#{{ page.key }}">{{ page.title }}</a>
                 {% if page.status == "approved" %}
                   {% pill variant="success-outline" text="Approved" class="shrink-0" %}
                 {% else %}

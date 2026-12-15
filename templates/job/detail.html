@@ -150,8 +150,7 @@
           {% /description_item %}
 
           {% #description_item title="Job identifier" %}
-            {% url 'job-redirect' job.identifier as job_short_link_redirect %}
-            <a class="link" href="{{ job_short_link_redirect }}">{{ job.identifier }}</a>
+            <a class="link" href="{% url 'job-redirect' job.identifier %}">{{ job.identifier }}</a>
           {% /description_item %}
 
           {% #description_item title="Job request" %}
@@ -193,13 +192,13 @@
               <ul class="list-disc ml-4 space-y-1">
                 <li>
                   <a class="link plausible-event-name=Compare+Previous+Job" href="{{ code_compare_url }}">
-                    {{ "Compare code to the previous run on the "|add:backendName|add:" backend" }}
+                    Compare code to the previous run on the {{ backendName }} backend
                   </a>
                 </li>
                 {% if code_compare_succeeded_url %}
                   <li>
                     <a class="link plausible-event-name=Compare+Previous+Successful+Job" href="{{ code_compare_succeeded_url }}">
-                      {{ "Compare code to the previous successful run on the "|add:backendName|add:" backend" }}
+                      Compare code to the previous successful run on the {{ backendName }} backend
                     </a>
                   </li>
                 {% endif %}

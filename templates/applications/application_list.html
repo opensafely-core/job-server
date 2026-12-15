@@ -30,7 +30,7 @@
             {% for application in applications %}
               <li class="flex flex-col gap-y-1 px-4 py-3 sm:px-6">
                 <div class="flex flex-row flex-wrap gap-2">
-                  <a class="link" href="{{ application.get_absolute_url }}">{{ "Application: "|add:application.pk_hash }}</a>
+                  <a class="link" href="{{ application.get_absolute_url }}">Application: {{ application.pk_hash }}</a>
                   <span class="ml-auto">
                     {% if application.status == "approved_fully" or application.status == "approved_subject_to" or application.status == "completed" %}
                       {% pill sr_only="Status:" variant="success" text=application.get_status_display %}
@@ -63,7 +63,7 @@
             {% for application in deleted_applications %}
               <li class="flex flex-col gap-y-1 px-4 py-3 sm:px-6">
                 <div class="flex flex-row flex-wrap gap-2 justify-between">
-                  <a class="link" href="{{ application.get_absolute_url }}">{{ "Application: "|add:application.pk_hash }}</a>
+                  <a class="link" href="{{ application.get_absolute_url }}">Application: {{ application.pk_hash }}</a>
                   <form method="POST" action="{{ application.get_restore_url }}">
                     {% csrf_token %}
                     {% #button variant="danger" small=True type="submit" %}Restore{% /button %}

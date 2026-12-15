@@ -48,8 +48,7 @@
 
         {% if counts.job_requests > 0 %}
           {% #card_footer no_container=True %}
-            {% url "user-event-log" username=request.user.username as user_event_log_url %}
-            <a class="link" href="{{ user_event_log_url }}">View all your job requests →</a>
+            <a class="link" href="{% url 'user-event-log' username=request.user.username %}">View all your job requests →</a>
           {% /card_footer %}
         {% endif %}
       {% /list_group %}
@@ -67,8 +66,7 @@
 
         {% if counts.workspaces > workspaces|length %}
           {% #card_footer no_container=True %}
-            {% url "your-workspaces" as your_workspaces_url %}
-            <a class="link" href="{{ your_workspaces_url }}">View all your workspaces →</a>
+            <a class="link" href="{% url 'your-workspaces' %}">View all your workspaces →</a>
           {% /card_footer %}
         {% endif %}
       {% /list_group %}
@@ -87,8 +85,7 @@
 
       {% if counts.projects > projects|length %}
         {% #card_footer no_container=True %}
-          {% url "your-projects" as your_projects_url %}
-          <a class="link" href="{{ your_projects_url }}">View all your projects →</a>
+          <a class="link" href="{% url 'your-projects' %}">View all your projects →</a>
         {% /card_footer %}
       {% endif %}
     {% /card %}
@@ -104,8 +101,7 @@
         {% /list_group %}
 
         {% #card_footer no_container=True %}
-          {% url "applications:list" as applications_url %}
-          <a class="link" href="{{ applications_url }}">View all your applications →</a>
+          <a class="link" href="{% url 'applications:list' %}">View all your applications →</a>
         {% /card_footer %}
       {% /card %}
     {% endif %}

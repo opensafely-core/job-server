@@ -35,12 +35,10 @@
       <div class="flex flex-col items-stretch gap-y-6 w-full max-w-3xl mb-6">
         {% fragment as select_hint_text %}
           If the org doesn't exist, you can
-          {% url "staff:org-create" as staff_org_create_url %}
-          {% var new_org_url=staff_org_create_url|add:"?next="|add:request.path %}
           <a
             class="link"
-            href="{{ new_org_url }}"
-            hx-get="{{ new_org_url }}"
+            href="{% url 'staff:org-create' %}?next={{ request.path|urlencode }}"
+            hx-get="{% url 'staff:org-create' %}?next={{ request.path|urlencode }}"
             hx-target="dialog#addNewOrg"
             hx-trigger="click"
           >add a new org</a>.
