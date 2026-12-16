@@ -210,7 +210,6 @@
 @layer utilities {
   .prose-oxford {
     --tw-prose-body: var(--color-slate-900);
-    --tw-prose-links: var(--color-oxford-600);
     --tw-prose-counters: var(--color-slate-800);
     --tw-prose-bullets: var(--color-slate-800);
   }
@@ -225,6 +224,10 @@
     transition-property: background-color, box-shadow, color;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 0.15s;
+  }
+
+  .prose :where(a):not(:where([class~="not-prose"] *)) {
+    @apply link;
   }
 }
 

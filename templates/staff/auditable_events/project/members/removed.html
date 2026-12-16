@@ -1,5 +1,5 @@
 {% if event.actor.link %}
-  {% link href=event.actor.link text=event.actor %}
+  <a class="link" href="{{ event.actor.link }}">{{ event.actor }}</a>
 {% else %}
   {{ event.actor }}
 {% endif %}
@@ -7,7 +7,7 @@
 removed
 
 {% if event.user.link %}
-  {% link href=event.user.link text=event.user %}
+  <a class="link" href="{{ event.user.link }}">{{ event.user }}</a>
 {% else %}
   {{ event.user }}
 {% endif %}
@@ -15,7 +15,7 @@ removed
 from
 
 {% if event.project.link %}
-  {% link href=event.project.link text=event.project %}
+  <a class="link" href="{{ event.project.link }}">{{ event.project }}</a>
 {% else %}
   {{ event.project }}
 {% endif %}

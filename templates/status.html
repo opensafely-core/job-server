@@ -20,10 +20,10 @@
     <div class="prose">
       <h1>OpenSAFELY Status</h1>
       <p>This page provides information about the status of the OpenSAFELY platform.</p>
-      <p>OpenSAFELY consists of {% link href="https://docs.opensafely.org/technical-architecture/" text="several interconnected systems, websites, and databases" new_tab="true" %} that work together to provide a secure, transparent, open-source software platform for analysis of electronic health records data.</p>
+      <p>OpenSAFELY consists of <a class="link" href="https://docs.opensafely.org/technical-architecture/">several interconnected systems, websites, and databases</a> that work together to provide a secure, transparent, open-source software platform for analysis of electronic health records data.</p>
 
       <h2>Systems status</h2>
-      <p>The real-time status of the individual components that make up the OpenSAFELY platform can be viewed on the {% link href="https://status.opensafely.org/" text="OpenSAFELY status website &nearr;&#xFE0E;" append_after="." new_tab="true" %}</p>
+      <p>The real-time status of the individual components that make up the OpenSAFELY platform can be viewed on the <a href="https://status.opensafely.org/" class="link">OpenSAFELY status website</a>.</p>
 
       <h2>Backend status</h2>
       <p>A 'backend' is a secure, live data environment, managed by a provider of electronic health records data.</p>
@@ -43,7 +43,7 @@
             <div>
               {% if backend.name == "TPP" and tpp_maintenance_banner is True %}
                 {% #description_item title="Maintenance mode" stacked=True class="!bg-bn-flamenco-200 text-bn-flamenco-900" %}
-                  <p>The {{ backend.name }} database is in maintenance mode, {% link append_after="." href="#db-maintenance-mode" text="find out what this means" %}</p>
+                  <p>The {{ backend.name }} database is in maintenance mode, <a href="#db-maintenance-mode" class="link">find out what this means</a>.</p>
                 {% /description_item %}
               {% endif %}
               {% #description_item title="Running jobs" stacked=True %}

@@ -239,13 +239,15 @@
               </span>
             </summary>
 
-            <div class="p-4 bg-[#f8f8f8] overflow-scroll">
-              {% if project_yaml.is_too_large %}
-                This file is too large to render, try {% link href=project_yaml.url text="viewing it on GitHub" %}.
-              {% else %}
+            {% if project_yaml.is_too_large %}
+              <div class="p-4 border-t border-slate-200">
+                This file is too large to render, try <a class="link" href="{{ project_yaml.url }}">viewing it on GitHub</a>.
+              </div>
+            {% else %}
+              <div class="p-4 bg-[#f8f8f8] overflow-scroll">
                 {{ project_yaml.definition }}
-              {% endif %}
-            </div>
+              </div>
+            {% endif %}
           </details>
         {% /card %}
       {% endif %}
@@ -385,7 +387,7 @@
             {{ job_request.backend.name }}
           {% /description_item %}
           {% #description_item title="Workspace" stacked=True %}
-            {% link href=job_request.workspace.get_absolute_url text=job_request.workspace.name %}
+            <a class="link" href="{{ job_request.workspace.get_absolute_url }}">{{ job_request.workspace.name }}</a>
           {% /description_item %}
           {% #description_item title="Requested by" stacked=True %}
             {{ job_request.created_by.fullname }}
@@ -397,7 +399,7 @@
             {{ job_request.force_run_dependencies|yesno|capfirst }}
           {% /description_item %}
           {% #description_item title="Git commit hash" stacked=True %}
-            {% link href=job_request.get_repo_url text=job_request.sha|slice:7|default:"-" %}
+            <a class="link" href="{{ job_request.get_repo_url }}">{{ job_request.sha|slice:7|default:"-" }}</a>
           {% /description_item %}
           {% #description_item title="Requested actions" stacked=True %}
             <ul

@@ -26,7 +26,7 @@
         </p>
         <p class="text-sm">
           If you think this has been done in error,
-          {% link text="contact an admin" href="mailto:team@opensafely.org" append_after="." %}
+          <a class="link" href="mailto:team@opensafely.org">contact an admin</a>.
         </p>
       {% /alert %}
     {% endif %}
@@ -35,9 +35,9 @@
   {% fragment as intro_text %}
     <p>
       Below are the logs for each job run in the
-      {% link href=workspace.get_absolute_url text=workspace.name %}
+      <a class="link" href="{{ workspace.get_absolute_url }}">{{ workspace.name }}</a>
       workspace of the project
-      {% link href=workspace.project.get_absolute_url text=workspace.project.public_title append_after="." %}
+      <a class="link" href="{{ workspace.project.get_absolute_url }}">{{ workspace.project.public_title }}</a>.
       They are grouped based on the actions which were requested.
     </p>
   {% endfragment %}
@@ -63,7 +63,7 @@
 
       {% if request.GET.q %}
         <p>
-          {% link href=workspace.get_logs_url text="Clear search" %}
+          <a class="link" href="{{ workspace.get_logs_url }}">Clear search</a>
         </p>
       {% endif %}
   {% /card %}
@@ -99,7 +99,7 @@
                   {% include "_includes/job_request_status_icon.html" with job_request=group %}
                 {% /table_cell %}
                 {% #table_cell class="font-mono" %}
-                  {% link href=group.get_absolute_url text=group.id|upper class="font-mono" %}
+                  <a class="link font-mono" href="{{ group.get_absolute_url }}">{{ group.id|upper }}</a>
                 {% /table_cell %}
                 {% #table_cell %}
                   {{ group.backend|upper }}

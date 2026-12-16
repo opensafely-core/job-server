@@ -161,7 +161,9 @@
                   {% endif %}
                 {% /table_cell %}
                 {% #table_cell %}
-                  {% link href=repo.contact.get_staff_url text=repo.contact.name %}
+                  {% if repo.contact %}
+                    <a class="link" href="{{ repo.contact.get_staff_url }}">{{ repo.contact.name }}</a>
+                  {% endif %}
                 {% /table_cell %}
                 {% #table_cell %}
                   {{ repo.created_at|date:"d M Y" }}

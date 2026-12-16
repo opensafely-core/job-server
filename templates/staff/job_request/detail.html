@@ -47,7 +47,7 @@
           {% /description_item %}
 
           {% #description_item title="Created by" %}
-            {% link href=job_request.created_by.get_staff_url text=job_request.created_by.display_name %}
+            <a class="link" href="{{ job_request.created_by.get_staff_url }}">{{ job_request.created_by.display_name }}</a>
           {% /description_item %}
 
           {% #description_item title="Created at" %}
@@ -57,7 +57,7 @@
           {% /description_item %}
 
           {% #description_item title="Git commit hash" %}
-            {% link href=job_request.get_repo_url text=job_request.sha|slice:7|default:"-" %}
+            <a class="link" href="{{ job_request.get_repo_url }}">{{ job_request.sha|slice:7|default:"-" }}</a>
           {% /description_item %}
 
         {% /description_list %}
@@ -90,19 +90,19 @@
       {% #card title="Associations" %}
         {% #description_list %}
           {% #description_item stacked=True title="Organisation" %}
-            {% link href=job_request.workspace.project.org.get_staff_url text=job_request.workspace.project.org.name %}
+            <a class="link" href="{{ job_request.workspace.project.org.get_staff_url }}">{{ job_request.workspace.project.org.name }}</a>
           {% /description_item %}
 
           {% #description_item stacked=True title="Project" %}
-            {% link href=job_request.workspace.project.get_staff_url text=job_request.workspace.project.name %}
+            <a class="link" href="{{ job_request.workspace.project.get_staff_url }}">{{ job_request.workspace.project.name }}</a>
           {% /description_item %}
 
           {% #description_item stacked=True title="Workspace" %}
-            {% link href=job_request.workspace.get_staff_url text=job_request.workspace.name %}
+            <a class="link" href="{{ job_request.workspace.get_staff_url }}">{{ job_request.workspace.name }}</a>
           {% /description_item %}
 
           {% #description_item stacked=True title="Backend" %}
-            {% link href=job_request.backend.get_staff_url text=job_request.backend.name %}
+            <a class="link" href="{{ job_request.backend.get_staff_url }}">{{ job_request.backend.name }}</a>
           {% /description_item %}
         {% /description_list %}
       {% /card %}

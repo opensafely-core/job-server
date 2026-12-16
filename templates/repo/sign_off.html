@@ -18,7 +18,7 @@
   {% #article_header title="Change repository visibility" %}
     <p class="-mt-2 mb-6 text-lg">
       <strong>Repo:</strong>
-      {% link href=repo.url text=repo.name %}
+      <a class="link" href="{{ repo.url }}">{{ repo.name }}</a>
     </p>
   {% /article_header %}
 
@@ -36,7 +36,7 @@
         </p>
         <p>
           Read more about
-          {% link href="https://docs.opensafely.org/repositories/" text="GitHub Repository visibility in the OpenSAFELY Docs" append_after="." %}
+          <a class="link" href="https://docs.opensafely.org/repositories/">GitHub Repository visibility in the OpenSAFELY Docs</a>.
         </p>
       </div>
     {% /card %}
@@ -47,7 +47,7 @@
           {% icon_check_outline class="text-green-500 mr-2" %}
           <span>
             Read and understood the
-            {% link href="https://www.opensafely.org/about/#transparency-and-public-logs" text="Transparency and public logs" %}
+            <a class="link" href="https://www.opensafely.org/about/#transparency-and-public-logs">Transparency and public logs</a>
             section of the OpenSAFELY website
           </span>
         </li>
@@ -59,7 +59,7 @@
           {% icon_check_outline class="text-green-500 mr-2" %}
           <span>
             Updated READMEs on each branch to match the
-            {% link href="https://docs.opensafely.org/publishing-repo/" text="OpenSAFELY guidance" %}
+            <a class="link" href="https://docs.opensafely.org/publishing-repo/">OpenSAFELY guidance</a>
           </span>
         </li>
         <li class="flex items-start mb-2">
@@ -82,7 +82,7 @@
           {% #card class="w-full" title=workspace.name %}
             <dl class="border-t border-slate-200 sm:divide-y sm:divide-slate-200">
               {% #description_item title="Workspace" %}
-                {% link href=workspace.get_absolute_url text=workspace.name %}
+                <a class="link" href="{{ workspace.get_absolute_url }}">{{ workspace.name }}</a>
               {% /description_item %}
 
               {% #description_item title="Status" %}
@@ -95,11 +95,11 @@
 
               {% #description_item title="Purpose" %}
                 {{ workspace.purpose|default:"-"|linebreaksbr|urlize }}
-                {% link href=workspace.get_edit_url text="Edit" %}
+                <a class="link" href="{{ workspace.get_edit_url }}">Edit</a>
               {% /description_item %}
 
               {% #description_item title="Project" %}
-                {% link href=workspace.project.get_absolute_url text=workspace.project.full_title %}
+                <a class="link" href="{{ workspace.project.get_absolute_url }}">{{ workspace.project.full_title }}</a>
               {% /description_item %}
 
               {% #description_item title="Branch" %}
@@ -173,7 +173,7 @@
     {% #card class="max-w-prose" title="Project" container=True container_class="grid gap-y-3 justify-items-start" %}
       <p>
         By signing off the repository below you are confirming you have updated the status of the project. You can read how to do this on
-        {% link href="https://docs.opensafely.org/jobs-site/#updating-project-status" text="the OpenSAFELY documentation site" append_after="." %}
+        <a class="link" href="https://docs.opensafely.org/jobs-site/#updating-project-status">the OpenSAFELY documentation site</a>.
       </p>
 
       {% if project_status %}
@@ -193,7 +193,7 @@
         </p>
         <p>
           If you have any questions about this process, please contact
-          {% link text="publications@opensafely.org" href="mailto:publications@opensafely.org" %}
+          <a class="link" href="mailto:publications@opensafely.org">publications@opensafely.org</a>
           before continuing.
         </p>
 
@@ -261,7 +261,7 @@
         </p>
         <p>
           If you think this was done in error, please email
-          {% link href="mailto:publications@opensafely.org" text="publications@opensafely.org" append_after="." %}
+          <a class="link" href="mailto:publications@opensafely.org">publications@opensafely.org</a>.
         </p>
       {% /card %}
     {% endif %}

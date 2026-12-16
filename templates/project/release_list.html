@@ -39,7 +39,7 @@
               <span class="mr-auto">
                 Files released by {{ release.created_by.fullname }}
                 <ul>
-                  <li><strong>Workspace:</strong> {% link href=release.workspace.get_absolute_url text=release.workspace.name %}</li>
+                  <li><strong>Workspace:</strong> <a class="link" href="{{ release.workspace.get_absolute_url }}">{{ release.workspace.name }}</a></li>
                   <li><strong>Backend:</strong> {{ release.backend.name }}</li>
                   <li>
                     <strong>Created:</strong>

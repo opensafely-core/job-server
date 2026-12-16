@@ -36,7 +36,7 @@
         {% if latest_release.can_view_files %}
           <li class="flex flex-col justify-center px-4 py-3 break-words md:px-6">
             <div class="flex flex-col md:flex-row md:flex-wrap gap-2 items-center justify-between">
-              <span class="mr-auto">{% link href=latest_release.view_url text=latest_release.title %}</span>
+              <span class="mr-auto"><a class="link" href="{{ latest_release.view_url }}">{{ latest_release.title }}</a></span>
               {% if latest_release.can_view_files %}
                 <div class="shrink-0 ml-auto">
                   {% #button class="min-w-[16ch]" variant="primary" type="link" href=latest_release.download_url %}
@@ -101,7 +101,7 @@
             <div class="flex flex-col md:flex-row md:flex-wrap gap-2 items-center justify-between">
               <span class="mr-auto">
                 {% if release.can_view_files %}
-                  {% link href=release.view_url text=release.title disabled=True %}
+                  <a class="link" href="{{ release.view_url }}">{{ release.title }}</a>
                 {% else %}
                   {{ release.title }}
                 {% endif %}

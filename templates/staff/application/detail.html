@@ -19,7 +19,7 @@
         {% if application.created_by %}
           <div class="flex flex-row flex-wrap gap-1">
             <dt class="font-semibold">Created by:</dt>
-            <dd>{% link href=application.created_by.get_staff_url text=application.created_by.display_name %}</dd>
+            <dd><a class="link" href="{{ application.created_by.get_staff_url }}">{{ application.created_by.display_name }}</a></dd>
           </div>
         {% endif %}
         <div class="flex flex-row flex-wrap gap-1">
@@ -31,7 +31,7 @@
         {% if application.submitted_by %}
           <div class="flex flex-row flex-wrap gap-1">
             <dt class="font-semibold">Submitted by:</dt>
-            <dd>{% link href=application.submitted_by.get_staff_url text=application.submitted_by.display_name %}</dd>
+            <dd><a class="link" href="{{ application.submitted_by.get_staff_url }}">{{ application.submitted_by.display_name }}</a></dd>
           </div>
         {% endif %}
         {% if application.submitted_at %}
@@ -45,7 +45,7 @@
         {% if application.deleted_by %}
           <div class="flex flex-row flex-wrap gap-1">
             <dt class="font-semibold">Deleted by:</dt>
-            <dd>{% link href=application.deleted_by.get_staff_url text=application.deleted_by.display_name %}</dd>
+            <dd><a class="link" href="{{ application.deleted_by.get_staff_url }}">{{ application.deleted_by.display_name }}</a></dd>
           </div>
         {% endif %}
         {% if application.deleted_at %}
@@ -59,7 +59,7 @@
         {% if application.approved_by %}
           <div class="flex flex-row flex-wrap gap-1">
             <dt class="font-semibold">Approved by:</dt>
-            <dd>{% link href=application.approved_by.get_staff_url text=application.approved_by.display_name %}</dd>
+            <dd><a class="link" href="{{ application.approved_by.get_staff_url }}">{{ application.approved_by.display_name }}</a></dd>
           </div>
         {% endif %}
         {% if application.approved_at %}
@@ -72,7 +72,7 @@
       {% if application.project %}
         <div class="flex flex-row flex-wrap gap-1">
           <dt class="font-semibold">Project:</dt>
-          <dd>{% link href=application.project.get_staff_url text=application.project.full_title %}</dd>
+          <dd><a class="link" href="{{ application.project.get_staff_url }}">{{ application.project.full_title }}</a></dd>
         </div>
       {% endif %}
     </dl>
@@ -102,7 +102,7 @@
           {% for page in pages %}
             <li>
               <span class="flex flex-row items-start gap-2">
-                {% link href="#"|add:page.key text=page.title class="mr-auto" %}
+                <a class="link mr-auto" href="#{{ page.key }}">{{ page.title }}</a>
                 {% if page.status == "approved" %}
                   {% pill variant="success-outline" text="Approved" class="shrink-0" %}
                 {% else %}
@@ -173,7 +173,7 @@
                   {% /description_item %}
                   {% #description_item title="DAA" %}
                     {% if researcher.daa %}
-                      {% link href=researcher.daa text="Link to DAA" %}
+                      <a class="link" href="{{ researcher.daa }}">Link to DAA</a>
                     {% else %}
                       No DAA
                     {% endif %}

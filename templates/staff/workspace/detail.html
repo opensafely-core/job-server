@@ -30,7 +30,7 @@
     {% #card title="Workspace information" %}
       {% #description_list %}
         {% #description_item title="Created by" %}
-          {% link href=workspace.created_by.get_staff_url text=workspace.created_by.display_name %}
+          <a class="link" href="{{ workspace.created_by.get_staff_url }}">{{ workspace.created_by.display_name }}</a>
         {% /description_item %}
 
         {% #description_item title="Created" %}
@@ -40,18 +40,18 @@
         {% /description_item %}
 
         {% #description_item title="Organisation" %}
-          {% link href=workspace.project.org.get_staff_url text=workspace.project.org.name %}
+          <a class="link" href="{{ workspace.project.org.get_staff_url }}">{{ workspace.project.org.name }}</a>
         {% /description_item %}
 
         {% #description_item title="Project" %}
-          {% link href=workspace.project.get_staff_url text=workspace.project.full_title %}
+          <a class="link" href="{{ workspace.project.get_staff_url }}">{{ workspace.project.full_title }}</a>
         {% /description_item %}
 
         {% #description_item title="Repo" %}
           <span class="block mb-1">
-            {% link href=workspace.repo.get_staff_url text=workspace.repo.name %}
+            <a class="link" href="{{ workspace.repo.get_staff_url }}">{{ workspace.repo.name }}</a>
           </span>
-          {% link href=workspace.repo.url|add:"/tree/"|add:workspace.branch text="View branch on GitHub ↗" %}
+          <a class="link" href="{{ workspace.repo.url }}/tree/{{ workspace.branch }}">View branch on GitHub ↗</a>
         {% /description_item %}
 
         {% #description_item title="Status" %}

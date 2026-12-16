@@ -19,7 +19,7 @@
       Projects for external researchers should all have an approved
       application linked to them. Use this form to find the application and
       link it to the
-      {% link href=project.get_staff_url text=project.full_title %}
+      <a class="link" href="{{ project.get_staff_url }}">{{ project.full_title }}</a>
       project.
     </p>
   {% /staff_hero %}

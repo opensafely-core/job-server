@@ -22,8 +22,6 @@
 {% endblock hero %}
 
 {% block content %}
-  {% url "staff:org-list" as staff_org_list_url %}
-
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <div class="flex flex-col gap-y-6 lg:col-span-2">
       {% #card container=True title="Search for an organisation" %}
@@ -36,7 +34,7 @@
         </form>
         {% if request.GET.q %}
           <p class="mt-3">
-            {% link href=staff_org_list_url text="Clear search" %}
+            <a class="link" href="{% url 'staff:org-list' %}">Clear search</a>
           </p>
         {% endif %}
       {% /card %}

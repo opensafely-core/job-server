@@ -144,7 +144,7 @@
         {% #description_list %}
           {% if org.created_by %}
             {% #description_item stacked=True title="Created by" %}
-              {% link href=org.created_by.get_staff_url text=org.created_by.display_name %}
+              <a class="link" href="{{ org.created_by.get_staff_url }}">{{ org.created_by.display_name }}</a>
             {% /description_item %}
           {% endif %}
 
