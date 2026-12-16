@@ -119,6 +119,7 @@ PROJECTS_WITH_NDOO_PERMISSION = {
     "POS-2026-3022",  # DOACs vs Warfarin in CKD (A target trial emulation in OS)
     "POS-2026-3023",  # CIPHER Cardiovascular Inequalities in Primary care
     "POS-2026-3024",  # Investigating the effectiveness and safety of prescribing and deprescribing antihypertensive drugs
+    "POS-2026-3025",  # Estimating neurodegenerative disease burden, under diagnosis and quality of care in England
 }
 
 
