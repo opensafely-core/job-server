@@ -38,10 +38,6 @@ dependencies = [
     # Integration for using HTMX with Django, enabling server-driven interactivity.
     "django-htmx",
 
-    # Adds Permissions-Policy headers for feature policy management in Django.
-    # See PERMISSIONS_POLICY in settings.py.
-    "django-permissions-policy",
-
     # Integration of the structlog logging library with Django.
     "django-structlog",
 
