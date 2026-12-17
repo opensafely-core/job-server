@@ -693,19 +693,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-permissions-policy"
-version = "4.34.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "asgiref" },
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/86/02b1ce8cf345a59ec93538994760497d6cd6bc881621235c185f021c0804/django_permissions_policy-4.34.0.tar.gz", hash = "sha256:5026d2de614de1e29eb06fbf89e3a89b9fcda50a3e8f918c058f091e5b0dbd1f", size = 8701, upload-time = "2026-09-16T22:54:51.79Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/79/1f12cf6c14dfd7d83e0b7e108a17999a6377938b53ee5542dda21a63bbf2/django_permissions_policy-4.34.0-py3-none-any.whl", hash = "sha256:3022c1a067b80fadf6e79788b4bd379bfb5b16a51e8f43bdbee526a5c08db0eb", size = 9302, upload-time = "2026-09-16T22:54:50.405Z" },
-]
-
-[[package]]
 name = "django-structlog"
 version = "11.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -967,7 +954,6 @@ dependencies = [
     { name = "django-csp" },
     { name = "django-extensions" },
     { name = "django-htmx" },
-    { name = "django-permissions-policy" },
     { name = "django-structlog" },
     { name = "django-vite" },
     { name = "djangorestframework" },
@@ -1026,7 +1012,6 @@ requires-dist = [
     { name = "django-csp" },
     { name = "django-extensions" },
     { name = "django-htmx" },
-    { name = "django-permissions-policy" },
     { name = "django-structlog" },
     { name = "django-vite" },
     { name = "djangorestframework" },
