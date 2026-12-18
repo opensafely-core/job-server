@@ -9,7 +9,6 @@ asgiref==3.13.0
     # via
     #   django
     #   django-htmx
-    #   django-permissions-policy
     #   django-structlog
     #   social-auth-app-django
 brotli==1.2.1
@@ -52,7 +51,6 @@ django==5.2.19
     #   django-extensions
     #   django-htmx
     #   django-ipware
-    #   django-permissions-policy
     #   django-structlog
     #   django-vite
     #   djangorestframework
@@ -70,8 +68,6 @@ django-htmx==1.29.0
     # via jobserver
 django-ipware==8.0.0
     # via django-structlog
-django-permissions-policy==4.34.0
-    # via jobserver
 django-structlog==11.0.0
     # via jobserver
 django-upgrade==1.33.0

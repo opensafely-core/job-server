@@ -108,7 +108,6 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "redirects.middleware.RedirectsMiddleware",
     "django.middleware.security.SecurityMiddleware",
-    "django_permissions_policy.PermissionsPolicyMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -428,13 +427,6 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-# Permissions Policy
-PERMISSIONS_POLICY = {
-    "interest-cohort": [],
-    # The following disables Google's Topics. For more information, see:
-    # https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy/browsing-topics
-    "browsing-topics": [],
-}
 
 # Python/Django Social Auth
 SOCIAL_AUTH_PIPELINE = [
