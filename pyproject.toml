@@ -92,7 +92,9 @@ dependencies = [
     "requests",
 
     # Client for error reporting and performance monitoring with Sentry.
-    "sentry-sdk",
+    # Pinned as it has breaking changes that we need change for before upgrade.
+    # https://docs.sentry.io/platforms/python/migration/2.x-to-3.x
+    "sentry-sdk<3.0.0",
 
     # Slack SDK for building integrations with Slack (e.g., bots, notifications).
     "slack-sdk",
