@@ -340,16 +340,36 @@ def test_userform_success():
 
     data = {
         "backends": [backend1.slug, backend2.slug],
+        "username": "Ⅳan",
     }
     form = UserForm(
         available_backends=Backend.objects.all(),
         data=data,
         fullname=user.fullname,
+        username=user.username,
     )
 
     assert form.is_valid(), form.errors
 
     assert set_from_qs(form.cleaned_data["backends"]) == {backend1.pk, backend2.pk}
+    assert form.cleaned_data["username"] == "IVan"
+
+
+def test_userform_existing_username():
+    """Test that when UserForm is submitted with an existing user's username an
+    error is raised."""
+    user1 = UserFactory()
+    user2 = UserFactory()
+
+    form = UserForm(
+        available_backends=Backend.objects.all(),
+        data={"username": user2.username},
+        fullname=user1.fullname,
+        username=user1.username,
+    )
+
+    assert not form.is_valid()
+    assert "username" in form.errors
 
 
 def test_userform_with_no_backends():
@@ -360,6 +380,7 @@ def test_userform_with_no_backends():
         available_backends=available_backends,
         data={"backends": []},
         fullname=user.fullname,
+        username=user.username,
     )
 
     assert form.is_valid()
@@ -376,6 +397,7 @@ def test_userform_with_unknown_backend():
         available_backends=available_backends,
         data={"backends": ["unknown"]},
         fullname=user.fullname,
+        username=user.username,
     )
 
     assert not form.is_valid()

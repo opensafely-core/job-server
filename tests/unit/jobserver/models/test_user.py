@@ -10,7 +10,7 @@ from jobserver.authorization.roles import (
     OutputChecker,
     ProjectCollaborator,
 )
-from jobserver.models.user import User
+from jobserver.models.user import User, normalize_username_unicode
 
 from ....factories import OrgFactory, ProjectFactory, UserFactory, UserSocialAuthFactory
 
@@ -271,6 +271,10 @@ def test_user_ordering():
 
     users = User.objects.all()
     assert list(users) == [user2, user6, user4, user3, user5]
+
+
+def test_normalize_username_unicode():
+    assert normalize_username_unicode("Ⅳan") == "IVan"
 
 
 def test_create_user():
