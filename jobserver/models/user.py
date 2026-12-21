@@ -89,6 +89,7 @@ class User(AbstractBaseUser):
     backends = models.ManyToManyField(
         "Backend",
         related_name="members",
+        blank=True,
         through="BackendMembership",
         through_fields=["user", "backend"],
     )

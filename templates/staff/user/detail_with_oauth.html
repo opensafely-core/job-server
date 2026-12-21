@@ -55,10 +55,6 @@
 
     {% #card title="User information" %}
       {% #description_list %}
-        {% #description_item title="Username" %}
-          {{ user.username }}
-        {% /description_item %}
-
         {% #description_item title="Email address" %}
           {{ user.email }}
         {% /description_item %}
@@ -82,9 +78,10 @@
         {% endfor %}
       {% endif %}
 
-      {% #card title="Name" subtitle="Update the name shown for this user across OpenSAFELY Jobs" container=True container_class="flex flex-col items-start gap-4" %}
+      {% #card title="Names" subtitle="Update the names shown for this user across OpenSAFELY Jobs" container=True container_class="flex flex-col items-start gap-4" %}
         {% form_input field=form.fullname label="Full name" class="max-w-prose w-full" %}
-        {% #button type="submit" variant="success" %}Update name{% /button %}
+        {% form_input field=form.username label="Username" class="max-w-prose w-full" %}
+        {% #button type="submit" variant="success" %}Update names{% /button %}
       {% /card %}
 
       {% #card title="Backends" container=True %}
@@ -99,15 +96,8 @@
 
           {% form_legend text="Select the backends this user has access to" %}
 
-          {% for value, label in form.backends.field.choices %}
-            {% with id=forloop.counter0|stringformat:"s" %}
-              {% if value in form.backends.value %}
-                {% var checked=True %}
-              {% else %}
-                {% var checked=False %}
-              {% endif %}
-              {% form_checkbox custom_field=True name="backends" id="id_backends_"|add:label|add:"_"|add:id|slugify label=label value=value checked=checked %}
-            {% endwith %}
+          {% for checkbox in form.backends %}
+            {% form_checkbox custom_field=True name=checkbox.data.name id=checkbox.id_for_label label=checkbox.choice_label value=checkbox.data.value checked=checkbox.data.selected %}
           {% endfor %}
 
           {% #button type="submit" variant="success" class="mt-4" %}

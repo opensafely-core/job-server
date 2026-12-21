@@ -162,15 +162,15 @@ class UserDetailWithOAuth(UpdateView):
 
     @transaction.atomic()
     def form_valid(self, form):
-        # remove the existing memberships so we can create new ones based on
-        # the form values
+        # Update instance fields without saving, ahead of custom behaviour.
+        self.object = form.save(commit=False)
+
+        # Replace all existing backend memberships.
         self.object.backend_memberships.all().delete()
         for backend in form.cleaned_data["backends"]:
             backend.memberships.create(user=self.object, created_by=self.request.user)
 
-        self.object.fullname = form.cleaned_data["fullname"]
         self.object.save()
-
         return redirect(self.object.get_staff_url())
 
     def get_context_data(self, **kwargs):
@@ -192,22 +192,6 @@ class UserDetailWithOAuth(UpdateView):
             "job_count": jobs.count(),
             "orgs": orgs,
             "projects": projects,
-        }
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-
-        # UserForm isn't a ModelForm so don't pass instance to it
-        del kwargs["instance"]
-
-        return kwargs | {
-            "available_backends": Backend.objects.order_by("slug"),
-            "fullname": self.object.fullname,
-        }
-
-    def get_initial(self):
-        return super().get_initial() | {
-            "backends": self.object.backends.values_list("slug", flat=True),
         }
 
 
