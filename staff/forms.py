@@ -256,11 +256,7 @@ class UserOrgsForm(forms.Form):
     def __init__(self, *, available_orgs, **kwargs):
         super().__init__(**kwargs)
 
-        # build choices from the available orgs
-        # choices = backends_to_choices(available_orgs)
-
         self.fields["orgs"] = forms.ModelMultipleChoiceField(
-            # choices=choices,
             queryset=available_orgs,
             required=False,
             widget=forms.CheckboxSelectMultiple,
