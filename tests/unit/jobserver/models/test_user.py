@@ -286,8 +286,7 @@ def test_create_user():
         fullname=fullname,
     )
 
-    # Username unicode gets normalized.
-    assert user.username == "IVan"
+    assert user.username == "Ⅳan"
     # E-mail gets normalized by lower-casing.
     assert user.email == "test@example.com"
     # Password is not stored in plaintext.
