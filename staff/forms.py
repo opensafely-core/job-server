@@ -242,6 +242,7 @@ class UserForm(forms.ModelForm):
     class Meta:
         fields = [
             "fullname",
+            "username",
             "backends",
         ]
         model = User

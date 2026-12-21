@@ -340,6 +340,7 @@ def test_userform_success():
     data = {
         "backends": [backend1.pk, backend2.pk],
         "fullname": user.fullname,
+        "username": user.username,
     }
     form = UserForm(instance=user, data=data)
 
@@ -354,6 +355,7 @@ def test_userform_with_no_backends():
     data = {
         "backends": [],
         "fullname": user.fullname,
+        "username": user.username,
     }
     form = UserForm(instance=user, data=data)
 
