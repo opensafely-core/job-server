@@ -1,7 +1,6 @@
 {% extends "staff/base.html" %}
 
 {% load humanize %}
-{% load querystring_tools %}
 {% load selected_filter %}
 
 {% block metatitle %}Applications: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
@@ -34,10 +33,10 @@
           {% #list_group small=True class="max-h-96 overflow-y-auto" %}
             {% for status in statuses %}
               {% is_filter_selected key="status" value=status.value as is_status_active %}
-              {% url_with_querystring status=status.value as add_status_query_url %}
+              {% querystring status=status.value page=None as add_status_query_url %}
 
               {% if is_status_active %}
-                {% url_without_querystring status=status.value as remove_status_query_url %}
+                {% querystring status=None page=None as remove_status_query_url %}
                 {% #list_group_item href=remove_status_query_url role="checkbox" aria-checked="true" class="bg-green-100 text-green-900! flex flex-row items-center gap-1" %}
                   {% icon_check_outline class="-ml-2 h-5 w-5 stroke-green-700" %}
                   {{ status.label }}
@@ -60,10 +59,10 @@
           {% #list_group small=True class="max-h-96 overflow-y-auto" data_filter_list=True id="usersFilter" %}
             {% for user in users %}
               {% is_filter_selected key="user" value=user.username as is_user_active %}
-              {% url_with_querystring user=user.username as add_user_query_url %}
+              {% querystring user=user.username page=None as add_user_query_url %}
 
               {% if is_user_active %}
-                {% url_without_querystring user=user.username as remove_user_query_url %}
+                {% querystring user=None page=None as remove_user_query_url %}
                 {% #list_group_item href=remove_user_query_url role="checkbox" aria-checked="true" class="bg-green-100 text-green-900! flex flex-row items-center gap-1" %}
                   {% icon_check_outline class="h-5 w-5 stroke-green-700" %}
                   {{ user.display_name }}
