@@ -5,7 +5,6 @@ from django.utils.text import slugify
 from applications.forms import YesNoField
 from applications.models import Application, ResearcherRegistration
 from jobserver.authorization.forms import RolesForm
-from jobserver.backends import backends_to_choices
 from jobserver.models import (
     Backend,
     Org,
@@ -239,38 +238,26 @@ class ResearcherRegistrationEditForm(forms.ModelForm):
         model = ResearcherRegistration
 
 
-class UserForm(forms.Form):
-    fullname = forms.CharField(required=False)
+class UserForm(forms.ModelForm):
+    class Meta:
+        fields = [
+            "fullname",
+            "username",
+            "backends",
+        ]
+        model = User
 
-    def __init__(self, *, available_backends, **kwargs):
-        fullname = kwargs.pop("fullname")
-
-        super().__init__(**kwargs)
-
-        # build choices from the available backends
-        choices = backends_to_choices(available_backends)
-
-        self.fields["backends"] = forms.MultipleChoiceField(
-            choices=choices,
-            required=False,
-            widget=forms.CheckboxSelectMultiple,
-        )
-        self.fields["fullname"].initial = fullname
-
-    def clean_backends(self):
-        """Convert backend names to Backend instances"""
-        return Backend.objects.filter(slug__in=self.cleaned_data["backends"])
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["backends"].queryset = Backend.objects.order_by(Lower("slug"))
+        self.fields["backends"].label_from_instance = lambda obj: obj.name
 
 
 class UserOrgsForm(forms.Form):
     def __init__(self, *, available_orgs, **kwargs):
         super().__init__(**kwargs)
 
-        # build choices from the available orgs
-        # choices = backends_to_choices(available_orgs)
-
         self.fields["orgs"] = forms.ModelMultipleChoiceField(
-            # choices=choices,
             queryset=available_orgs,
             required=False,
             widget=forms.CheckboxSelectMultiple,

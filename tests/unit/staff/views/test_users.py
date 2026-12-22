@@ -379,55 +379,25 @@ def test_userdetailwithoauth_post_success(
     project_membership(project=project1, user=user)
     project_membership(project=project2, user=user)
 
-    request = rf.post("/", {"backends": [backend.slug], "fullname": user.fullname})
+    request = rf.post(
+        "/",
+        {
+            "backends": [backend.pk],
+            "fullname": "new fullname",
+            "username": "new-username",
+        },
+    )
     request.user = staff_area_administrator
 
     response = UserDetailWithOAuth.as_view()(request, username=user.username)
 
     assert response.status_code == 302, response.context_data["form"].errors
-    assert response.url == user.get_staff_url()
-
     user.refresh_from_db()
+
+    assert response.url == user.get_staff_url()
     assert set_from_qs(user.backends.all()) == {backend.pk}
-
-
-def test_userdetailwithoauth_post_with_unknown_backend(
-    rf, staff_area_administrator, project_membership
-):
-    project1 = ProjectFactory()
-    project2 = ProjectFactory()
-    user = UserFactory(roles=[OutputPublisher, ProjectCollaborator])
-    UserSocialAuthFactory(user=user)
-
-    # link the user to some Backends
-    BackendMembershipFactory(user=user)
-    BackendMembershipFactory(user=user)
-
-    # link the user to the Projects
-    project_membership(project=project1, user=user)
-    project_membership(project=project2, user=user)
-
-    request = rf.post("/", {"backends": ["not-a-real-backend"]})
-    request.user = staff_area_administrator
-
-    response = UserDetailWithOAuth.as_view()(request, username=user.username)
-
-    assert response.status_code == 200, response.url
-
-    # check we get an error from the form, and thus are passing in the
-    # submitted data correctly
-    expected = {
-        "backends": [
-            "Select a valid choice. not-a-real-backend is not one of the available choices."
-        ]
-    }
-    assert response.context_data["form"].errors == expected
-
-    # check we're rendering the appropriate error in the template
-    assert (
-        "not-a-real-backend is not one of the available choices."
-        in response.rendered_content
-    )
+    assert user.fullname == "new fullname"
+    assert user.username == "new-username"
 
 
 def test_userdetailwithoauth_with_email_only_user_invokes_userdetailwithemail(

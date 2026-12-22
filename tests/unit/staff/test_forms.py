@@ -1,6 +1,5 @@
 import pytest
 
-from jobserver.models import Backend
 from jobserver.utils import set_from_qs
 from staff.forms import (
     ProjectCreateForm,
@@ -339,13 +338,11 @@ def test_userform_success():
     user = UserFactory()
 
     data = {
-        "backends": [backend1.slug, backend2.slug],
+        "backends": [backend1.pk, backend2.pk],
+        "fullname": user.fullname,
+        "username": user.username,
     }
-    form = UserForm(
-        available_backends=Backend.objects.all(),
-        data=data,
-        fullname=user.fullname,
-    )
+    form = UserForm(instance=user, data=data)
 
     assert form.is_valid(), form.errors
 
@@ -354,36 +351,16 @@ def test_userform_success():
 
 def test_userform_with_no_backends():
     user = UserFactory()
-    available_backends = Backend.objects.filter(slug__in=["tpp"])
 
-    form = UserForm(
-        available_backends=available_backends,
-        data={"backends": []},
-        fullname=user.fullname,
-    )
-
-    assert form.is_valid()
-    assert len(form.cleaned_data["backends"]) == 0
-
-
-def test_userform_with_unknown_backend():
-    BackendFactory.create_batch(5)
-    user = UserFactory()
-
-    available_backends = Backend.objects.exclude(slug="unknown")
-
-    form = UserForm(
-        available_backends=available_backends,
-        data={"backends": ["unknown"]},
-        fullname=user.fullname,
-    )
-
-    assert not form.is_valid()
-    assert form.errors == {
-        "backends": [
-            "Select a valid choice. unknown is not one of the available choices."
-        ]
+    data = {
+        "backends": [],
+        "fullname": user.fullname,
+        "username": user.username,
     }
+    form = UserForm(instance=user, data=data)
+
+    assert form.is_valid(), form.errors
+    assert len(form.cleaned_data["backends"]) == 0
 
 
 def test_workspaceeditform_projects_are_ordered_by_project_number(

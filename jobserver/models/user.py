@@ -1,7 +1,6 @@
 import datetime
 import itertools
 import secrets
-import unicodedata
 
 import structlog
 from django.contrib.auth.hashers import make_password
@@ -58,9 +57,6 @@ class UserManager(models.Manager):
         # system. Currently, this issue is moot as users don't manually enter
         # their email.
         kwargs["email"] = kwargs.get("email", "").lower()
-        # Normalize username unicode to avoid multiple representations of the same
-        # username.
-        kwargs["username"] = unicodedata.normalize("NFKC", kwargs.get("username", ""))
         password = kwargs.pop("password", None)
         if password:
             kwargs["password"] = make_password(password)
@@ -89,6 +85,7 @@ class User(AbstractBaseUser):
     backends = models.ManyToManyField(
         "Backend",
         related_name="members",
+        blank=True,
         through="BackendMembership",
         through_fields=["user", "backend"],
     )
