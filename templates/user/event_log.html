@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% load humanize %}
-{% load querystring_tools %}
 
 {% block metatitle %}Logs: {{ user.fullname }} | OpenSAFELY Jobs{% endblock metatitle %}
 
@@ -99,12 +98,12 @@
         </div>
 
         {% if page_obj.has_previous %}
-          {% url_with_querystring page=page_obj.previous_page_number as prev_url %}
+          {% querystring page=page_obj.previous_page_number as prev_url %}
         {% else %}
           {% var prev_url="" %}
         {% endif %}
         {% if page_obj.has_next %}
-          {% url_with_querystring page=page_obj.next_page_number as next_url %}
+          {% querystring page=page_obj.next_page_number as next_url %}
         {% else %}
           {% var next_url="" %}
         {% endif %}

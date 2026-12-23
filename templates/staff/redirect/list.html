@@ -1,6 +1,5 @@
 {% extends "staff/base.html" %}
 
-{% load querystring_tools %}
 {% load selected_filter %}
 
 {% block metatitle %}Redirects: Staff Area | OpenSAFELY Jobs{% endblock metatitle %}
@@ -32,10 +31,10 @@
         {% #list_group small=True %}
           {% for type in types %}
             {% is_filter_selected key="type" value=type.value as is_type_active %}
-            {% url_with_querystring type=type.value as add_type_query_url %}
+            {% querystring type=type.value page=None as add_type_query_url %}
 
             {% if is_type_active %}
-              {% url_without_querystring type=type.value as remove_type_query_url %}
+              {% querystring type=None page=None as remove_type_query_url %}
               {% #list_group_item href=remove_type_query_url role="checkbox" aria-checked="true" class="bg-green-100 text-green-900! flex flex-row items-center gap-1" %}
                 {% icon_check_outline class="-ml-2 h-5 w-5 stroke-green-700" %}
                 {{ type.name|title }}

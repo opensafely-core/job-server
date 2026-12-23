@@ -1,13 +1,11 @@
-{% load querystring_tools %}
-
 {% if page_obj.has_next %}
-  {% url_with_querystring page=page_obj.paginator.num_pages as last_page_url %}
-  {% url_with_querystring page=page_obj.next_page_number as next_page_url %}
+  {% querystring request.GET page=page_obj.paginator.num_pages as last_page_url %}
+  {% querystring request.GET page=page_obj.next_page_number as next_page_url %}
 {% endif %}
 
 {% if page_obj.has_previous %}
-  {% url_with_querystring page=1 as first_page_url %}
-  {% url_with_querystring page=page_obj.previous_page_number as previous_page_url %}
+  {% querystring request.GET page=1 as first_page_url %}
+  {% querystring request.GET page=page_obj.previous_page_number as previous_page_url %}
 {% endif %}
 
 {% var page_number=page_obj.number  %}
