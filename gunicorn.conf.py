@@ -16,8 +16,7 @@ logconfig_dict = logging_config_dict
 workers = 9
 
 # listen
-port = 8000
-bind = "0.0.0.0"
+bind = "0.0.0.0:8000"
 
 # request timeout - more than the default of 30 for slow API requests
 timeout = 50
