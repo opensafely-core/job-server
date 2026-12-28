@@ -5,7 +5,7 @@ argon2-cffi==25.1.0
     # via jobserver
 argon2-cffi-bindings==26.2.0
     # via argon2-cffi
-asgiref==3.13.0
+asgiref==3.14.0
     # via
     #   django
     #   django-htmx
@@ -40,7 +40,7 @@ distlib==0.4.5
     # via virtualenv
 distro==1.9.0
     # via ruyaml
-dj-database-url==3.1.2
+dj-database-url==3.2.0
     # via jobserver
 django==5.2.20
     # via
@@ -68,7 +68,7 @@ django-htmx==1.29.0
     # via jobserver
 django-ipware==9.0.1
     # via django-structlog
-django-structlog==11.0.0
+django-structlog==12.0.0
     # via jobserver
 django-upgrade==1.33.0
 django-vite==3.2.0
@@ -79,9 +79,9 @@ djhtml==3.0.11
 execnet==2.1.2
     # via pytest-xdist
 factory-boy==3.3.3
-faker==40.69.0
+faker==40.83.0
     # via factory-boy
-filelock==4.5.3
+filelock==4.7.0
     # via
     #   python-discovery
     #   virtualenv
@@ -115,9 +115,9 @@ oauthlib==4.0.1
     # via
     #   requests-oauthlib
     #   social-auth-core
-opensafely-pipeline @ https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.10.12.113621.zip
+opensafely-pipeline @ https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.12.22.141135.zip
     # via jobserver
-opentelemetry-api==1.46.1
+opentelemetry-api==1.46.2
     # via
     #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-http
@@ -129,41 +129,41 @@ opentelemetry-api==1.46.1
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.67b1
+opentelemetry-exporter-http-transport==0.67b2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-common==0.67b1
+opentelemetry-exporter-otlp-common==0.67b2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.46.1
+opentelemetry-exporter-otlp-proto-common==1.46.2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-http==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.2
     # via jobserver
-opentelemetry-instrumentation==0.67b1
+opentelemetry-instrumentation==0.67b2
     # via
     #   opentelemetry-instrumentation-dbapi
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-psycopg2
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
-opentelemetry-instrumentation-dbapi==0.67b1
+opentelemetry-instrumentation-dbapi==0.67b2
     # via opentelemetry-instrumentation-psycopg2
-opentelemetry-instrumentation-django==0.67b1
+opentelemetry-instrumentation-django==0.67b2
     # via jobserver
-opentelemetry-instrumentation-psycopg2==0.67b1
+opentelemetry-instrumentation-psycopg2==0.67b2
     # via jobserver
-opentelemetry-instrumentation-requests==0.67b1
+opentelemetry-instrumentation-requests==0.67b2
     # via jobserver
-opentelemetry-instrumentation-wsgi==0.67b1
+opentelemetry-instrumentation-wsgi==0.67b2
     # via opentelemetry-instrumentation-django
-opentelemetry-proto==1.46.1
+opentelemetry-proto==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.46.1
+opentelemetry-sdk==1.46.2
     # via
     #   jobserver
     #   opentelemetry-exporter-otlp-common
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-semantic-conventions==0.67b1
+opentelemetry-semantic-conventions==0.67b2
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-dbapi
@@ -171,7 +171,7 @@ opentelemetry-semantic-conventions==0.67b1
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
-opentelemetry-util-http==0.67b1
+opentelemetry-util-http==0.67b2
     # via
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-requests
@@ -184,9 +184,9 @@ packaging==26.4
     #   opentelemetry-instrumentation
     #   pytest
     #   virtualenv
-platformdirs==4.14.10
+platformdirs==4.16.0
     # via virtualenv
-playwright==1.66.0
+playwright==1.66.1
     # via pytest-playwright
 pluggy==1.7.0
     # via
@@ -195,7 +195,7 @@ pluggy==1.7.0
 pprintpp==0.4.0
     # via pytest-icdiff
 pre-commit==4.7.0
-protobuf==7.37.0
+protobuf==7.37.1
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
@@ -224,7 +224,7 @@ pytest==9.2.0
     #   pytest-socket
     #   pytest-xdist
 pytest-django==4.14.0
-pytest-env==1.11.0
+pytest-env==1.11.2
 pytest-freezer==0.4.9
 pytest-icdiff==0.9
 pytest-mock==3.17.0
@@ -233,7 +233,7 @@ pytest-socket==0.8.1
 pytest-xdist==3.9.0
 python-dateutil==4.0.0
     # via freezegun
-python-discovery==1.9.12
+python-discovery==1.9.15
     # via virtualenv
 python-dotenv==1.2.4
     # via pytest-env
@@ -245,7 +245,7 @@ python-ulid==4.2.0
     # via jobserver
 python3-openid==3.2.0
     # via social-auth-core
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via
     #   pre-commit
     #   responses
@@ -266,7 +266,7 @@ ruamel-yaml==0.19.1
     # via opensafely-pipeline
 ruamel-yaml-clib==0.2.15
     # via opensafely-pipeline
-ruff==0.17.7
+ruff==0.17.8
 ruyaml==0.91.0
     # via opensafely-pipeline
 sentry-sdk==2.78.0
@@ -277,7 +277,7 @@ six==1.17.0
     # via
     #   furl
     #   orderedmultidict
-slack-sdk==3.51.0
+slack-sdk==3.53.0
     # via jobserver
 slippers==0.8.0
     # via jobserver
@@ -319,13 +319,13 @@ tzdata==2026.6
     #   faker
     #   psycopg
     #   python-dateutil
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   django-anymail
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.17.5
+virtualenv==21.19.0
     # via pre-commit
 whitenoise==6.12.0
     # via jobserver
